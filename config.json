@@ -1,0 +1,14 @@
+{
+  "model": "claude-haiku-5-5",
+  "modelConfirmed": false,
+  "settings": null,
+  "run": {
+    "maxParallelCalls": 3,
+    "maxRetries": 3,
+    "askAboveUsd": 1
+  },
+  "decisionRule": {
+    "missesMayGoUp": false,
+    "maxFalseAlarmsOnPractice": null
+  }
+}

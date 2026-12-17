@@ -1,0 +1,10 @@
+# Keys
+.env
+.env.*
+!.env.example
+
+# Working notes, never committed
+private/
+
+# Label downloads contain held-out labels
+labels-export*.json
