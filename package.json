@@ -7,6 +7,8 @@
     "node": ">=20.6"
   },
   "scripts": {
-    "check-secrets": "node scripts/check-secrets.mjs"
+    "check-secrets": "node scripts/check-secrets.mjs",
+    "test": "node --test",
+    "validate-cases": "node scripts/validate-cases.mjs"
   }
 }

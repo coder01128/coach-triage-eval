@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Every machine gets the same bytes, so a saved prompt hash always matches
+* text=auto eol=lf

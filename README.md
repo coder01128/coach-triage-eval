@@ -2,7 +2,7 @@
 
 How do you know whether an AI prompt is good enough, and whether a change made it better? This project answers that for one small task, with every case and every answer open to inspection.
 
-**Status:** in progress. The project is set up. No cases have been written, labelled or scored yet.
+**Status:** in progress. The cases, the split and the first prompt are written. Nothing has been labelled or scored yet.
 
 ## What it measures
 
@@ -60,6 +60,18 @@ Check the files and git history for keys:
 
 ```
 node scripts/check-secrets.mjs
+```
+
+Check the cases and the split:
+
+```
+node scripts/validate-cases.mjs
+```
+
+Run the tests:
+
+```
+node --test
 ```
 
 Running a prompt, scoring it and building the results page: not done yet.

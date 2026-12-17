@@ -2,11 +2,11 @@
 
 One entry per prompt version. Scores are counts, misses first. Every version is scored on the same 40 practice cases with the same model and settings.
 
-**Status:** no prompt has been written or run yet.
+**Status:** Prompt A is written. No prompt has been run yet.
 
 ## Prompt A
 
-- **What it is:** Not done yet
+- **What it is:** a plain first attempt, written before any labels existed. It explains the task, the two labels, what to weigh up and which mistake is worse. See [a.md](../prompts/a.md)
 - **Practice score:** Not done yet
 - **What failed:** Not done yet
 
