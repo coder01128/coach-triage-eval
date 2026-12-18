@@ -40,7 +40,27 @@ One entry per prompt version. Scores are counts, misses first. Every version is 
 - **Misses fixed:** case-004, case-023, case-053, case-054. No new misses.
 - **False alarms fixed:** case-031. **New false alarms:** case-033, case-043, case-046, case-047, case-051, case-059.
 - **Decision rule met:** no. Misses did not go up, but false alarms are 16, above the limit of 2.
-- **Keep or drop:** decided with Brad after his view of the mistakes.
+- **Keep or drop:** not the final prompt, because the decision rule is not met. The next version builds on it, because it fixed every miss.
+
+## Prompt C
+
+- **What failed in the version before:** rule 6 ("a close call means ATTENTION") made the model treat most cases that no rule covered as close calls. That caused 5 of Prompt B's 16 false alarms.
+- **The one change made:** rule 6 now says that when no rule applies, choose FINE unless something clearly needs the coach today. See [c.md](../prompts/c.md)
+- **The reason:** a worry the coach can pick up at the next normal check-in does not need today's list.
+- **Run:** `results/c-practice-run1.json`, 18 December 2026, 40 calls, no retries, cost $0.0106.
+
+|              | Prompt B | Prompt C |
+|--------------|----------|----------|
+| Misses       | 0 of 10  | 1 of 10  |
+| False alarms | 16 of 30 | 9 of 30  |
+| Correct      | 24 of 40 | 30 of 40 |
+| Invalid      | 0 of 40  | 0 of 40  |
+| Bad quotes   | 0 of 37  | 0 of 39  |
+
+- **New miss:** case-029. The client gave a reason for going quiet (two weeks off his feet after an operation), but 16 days have passed. Rule 4 says a reason means FINE.
+- **False alarms fixed:** case-003, case-013, case-032, case-033, case-042, case-046, case-051. No new ones. All 9 that are left are symptom or medicine cases.
+- **Decision rule met:** no. Against Prompt A, misses are down (1 against 4), but false alarms are 9, above the limit of 2.
+- **Keep or drop:** not final. The next version builds on it, because it has the fewest mistakes so far.
 
 ## Later versions
 

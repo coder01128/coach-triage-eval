@@ -44,6 +44,13 @@ Short records of what was chosen, what was rejected, and what it costs.
 - **Why:** comparing the two passes means reading the first labels, and held-out labels stay closed until the final score.
 - **Trade-off:** it says nothing directly about how consistent the held-out labels are.
 
+## 7. Claude reviews the mistakes after Prompt B
+
+- **Choice:** from Prompt C on, Claude reads each version's mistakes and picks the next change. Brad's decision rule from the labelling guide picks the final prompt: a version replaces Prompt A only if misses do not go up and false alarms are 2 or fewer.
+- **Rejected:** waiting for Brad's written view after every version.
+- **Why:** Brad asked Claude to take this over on 18 December 2026. The rule he wrote before any run already decides the final prompt, so the choice stays his.
+- **Trade-off:** later changes rest on Claude's reading of the mistakes, not Brad's. Labels are still Brad's alone and were not changed.
+
 ## Small details
 
 - A check-in is any message from the client. So "days since last check-in" is always the age of the client's last message, and `validate-cases.mjs` checks this.
