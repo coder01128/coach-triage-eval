@@ -227,7 +227,7 @@ async function main() {
   console.log(`Prompt ${prompt}, ${set} set: ${estimate.calls} calls to ${config.model}, at most ${estimate.calls * 2} if every answer needs its retry.`);
   console.log(`Estimated cost: $${estimate.usd.toFixed(4)} (about ${estimate.inputTokens} input and ${estimate.outputTokens} output tokens).`);
   if (estimate.usd * 2 > config.run.askAboveUsd && !values['confirm-cost']) {
-    throw new Error(`The cost could pass $${config.run.askAboveUsd}. Ask Brad, then run again with --confirm-cost.`);
+    throw new Error(`The cost could pass $${config.run.askAboveUsd}. Check the cost first, then run again with --confirm-cost.`);
   }
   if (values['dry-run']) {
     console.log('Dry run: nothing was sent.');

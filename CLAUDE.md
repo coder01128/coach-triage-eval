@@ -4,7 +4,7 @@ This project measures whether an AI prompt is good enough, and whether a change 
 
 The product is the eval, not a triage tool. Do not build a coaching app.
 
-Brad directs and decides. Claude writes the code.
+I direct and decide. Claude writes the code.
 
 ## Start of every session
 
@@ -17,14 +17,14 @@ The spec, handoff and tickets are in `private\`, which is not committed. Read th
 ## Terms
 
 - **Case:** one client's chat thread plus a few facts about them
-- **Label:** the correct answer for a case, decided by Brad
+- **Label:** the correct answer for a case, decided by me
 - **`ATTENTION`:** the coach should contact this client today
 - **`FINE`:** no action needed today
 - **Miss:** label is `ATTENTION`, the AI said `FINE`. The costly mistake
 - **False alarm:** label is `FINE`, the AI said `ATTENTION`. Costs the coach a minute
 - **Practice set:** 40 cases used to find mistakes and improve the prompt
 - **Held-out set:** 20 cases kept back and scored only at the end
-- **Second pass:** Brad labels 15 practice cases again, at least a day later, to check how consistent he is. Held-out cases are never used for this
+- **Second pass:** I label 15 practice cases again, at least a day later, to check how consistent I am. Held-out cases are never used for this
 
 ## Rules that protect the result
 
@@ -37,7 +37,7 @@ If one of these is broken, the result means nothing. "You" is Claude.
 5. **A prompt that has been run is frozen.** To change it, create the next version.
 6. **Change one thing per version** and write down why.
 7. **Same model and settings for every version.** Otherwise the comparison is between models, not prompts.
-8. **Never change a label to improve a score.** If Brad decides a practice label was wrong, log the old label, the new label and the reason, then re-score every version.
+8. **Never change a label to improve a score.** If I decide a practice label was wrong, log the old label, the new label and the reason, then re-score every version.
 9. **Count broken answers as wrong.** Never drop them. A broken answer on an `ATTENTION` case counts as a miss.
 10. **Publish the result whatever it is**, including no improvement.
 
@@ -76,20 +76,20 @@ Type these in a terminal in the project folder. Each works once its ticket is do
 
 Do them in order, and go straight on to the next one unless a stop applies.
 
-| Ticket | Work | Stop for Brad |
+| Ticket | Work | Stop for me |
 |---|---|---|
 | 01 | Set up | None |
-| 02 | Cases and Prompt A | He reads ten practice cases for realism. Do not discuss the answers |
-| 03 | Labelling | The labelling guide, then his labels. Report only the practice counts |
-| 04 | Runner and scorer | His API key in `.env`, then his view of the mistakes before giving yours |
-| 05 | Improve | His view of the mistakes, his second pass, then his choice of final prompt |
+| 02 | Cases and Prompt A | I read ten practice cases for realism. Do not discuss the answers |
+| 03 | Labelling | The labelling guide, then my labels. Report only the practice counts |
+| 04 | Runner and scorer | My API key in `.env`, then my view of the mistakes before giving yours |
+| 05 | Improve | My view of the mistakes, my second pass, then my choice of final prompt |
 | 06 | Final score | None |
-| 07 | Results page | His review of the page |
-| 08 | Publish | His go-ahead to make the repo public |
+| 07 | Results page | My review of the page |
+| 08 | Publish | My go-ahead to make the repo public |
 
 Also stop if a key is found, a run would cost more than $1, or something would break one of the ten rules.
 
-At each stop, tell Brad in plain English exactly what to do next, one step per line.
+At each stop, tell me in plain English exactly what to do next, one step per line.
 
 At the end of each ticket: run the tests and the key scanner, commit and push if both pass, update `private\HANDOFF.md`, then back up `private\` as the handoff describes.
 
@@ -106,11 +106,11 @@ At the end of each ticket: run the tests and the key scanner, commit and push if
 
 ## Working rules
 
-- Windows machine. Any command you give Brad must work on Windows, one per line, with where to type it and what he should see.
-- You make the edits, then commit and push yourself at the end of each ticket without asking, once the tests and the key scanner pass. Do not hand Brad git commands.
+- Windows machine. Any command you give me must work on Windows, one per line, with where to type it and what I should see.
+- You make the edits, then commit and push yourself at the end of each ticket without asking, once the tests and the key scanner pass. Do not hand me git commands.
 - Deploy only by `git push`. Never run any Vercel CLI command.
-- Never print, log or commit a key. If one is ever committed, stop and tell Brad to revoke it. Deleting the file is not enough.
-- Test your own work before asking Brad to look at it.
+- Never print, log or commit a key. If one is ever committed, stop and tell me to revoke it. Deleting the file is not enough.
+- Test your own work before asking me to look at it.
 - Make technical decisions yourself. Choose the simplest option and log it in `docs/DECISIONS.md`.
 - No Markdown file, commit message or page may name a real company, employer or client. The services in the stack table are the only exception.
 - Nothing from `private\` is copied into a committed file without checking that it belongs in public.

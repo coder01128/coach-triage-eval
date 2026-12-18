@@ -25,7 +25,7 @@ One entry per prompt version. Scores are counts, misses first. Every version is 
 ## Prompt B
 
 - **What failed in the version before:** Prompt A never saw the coach's rules that the labels follow, such as 5 quiet days needing attention whatever the usual rhythm.
-- **The one change made:** added a section with the coach's rules, worded from Brad's answers in the labelling guide. See [b.md](../prompts/b.md)
+- **The one change made:** added a section with the coach's rules, worded from my answers in the labelling guide. See [b.md](../prompts/b.md)
 - **The reason:** the labels follow those rules, so the model should know them.
 - **Run:** `results/b-practice-run1.json`, 18 December 2026, model `claude-haiku-5-5`, 40 calls, no retries, cost $0.0108.
 
@@ -104,7 +104,7 @@ One entry per prompt version. Scores are counts, misses first. Every version is 
 
 ## Final prompt
 
-Five versions is the limit, so improving stops here. Brad's decision rule, written before any run, says a version replaces Prompt A only if misses do not go up and false alarms are 2 or fewer. No version met it, so **Prompt A stays the final prompt**.
+Five versions is the limit, so improving stops here. My decision rule, written before any run, says a version replaces Prompt A only if misses do not go up and false alarms are 2 or fewer. No version met it, so **Prompt A stays the final prompt**.
 
 | Practice set | Misses | False alarms | Correct |
 |--------------|--------|--------------|---------|

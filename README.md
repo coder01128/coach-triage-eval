@@ -2,7 +2,7 @@
 
 How do you know whether an AI prompt is good enough, and whether a change made it better? This project answers that for one small task, with every case and every answer open to inspection.
 
-**Status:** finished, apart from Brad's second labelling pass (see Limits). **Results page:** [coach-triage-eval.vercel.app](https://coach-triage-eval.vercel.app/). The same page is [index.html](index.html) in this repo, which also opens by double-click.
+**Status:** finished, apart from my second labelling pass (see Limits). **Results page:** [coach-triage-eval.vercel.app](https://coach-triage-eval.vercel.app/). The same page is [index.html](index.html) in this repo, which also opens by double-click.
 
 ## What it measures
 
@@ -27,7 +27,7 @@ This is the method. The status line above says how far it has got.
 1. Write 60 made-up chat threads across 10 kinds of situation.
 2. Split them at random into 40 practice cases and 20 held-out cases, before labelling.
 3. Write and commit the first prompt before any labels exist.
-4. Brad labels all 60 cases, using a written guide.
+4. I label all 60 cases myself, using a written guide.
 5. Run the first prompt on the practice cases and study its mistakes.
 6. Change one thing at a time, and score every version on the same 40 cases with the same model and settings.
 7. Score the first and final prompts on the 20 held-out cases, three times each, and report every run.
@@ -38,7 +38,7 @@ More detail: [labelling guide](docs/LABELLING-GUIDE.md), [eval log](docs/EVAL-LO
 
 ## Results
 
-Five prompt versions were tried on the 40 practice cases (10 needing attention, 30 fine). Before any run, Brad set the bar for replacing the first prompt: misses must not go up, and false alarms must be 2 or fewer. No version cleared it, so Prompt A stayed final.
+Five prompt versions were tried on the 40 practice cases (10 needing attention, 30 fine). Before any run, I set the bar for replacing the first prompt: misses must not go up, and false alarms must be 2 or fewer. No version cleared it, so Prompt A stayed final.
 
 | Practice set | Misses | False alarms | Correct |
 |--------------|--------|--------------|---------|
@@ -65,20 +65,20 @@ What it shows:
 
 - Giving the model the coach's rules (Prompt B) fixed every missed long silence on the practice set. The later versions traded misses against false alarms.
 - On the practice set, Prompt E looked much better than Prompt A. On cases it had never seen, the two were about the same. The gains were mostly fitted to the practice cases. Without a held-out set, Prompt E would have looked like a clear win.
-- Most false alarms left are clients who mention a possibly serious symptom. Brad's labelling guide says any symptom needs attention, yet he labelled several of these cases fine. The labels were not changed to suit any prompt.
+- Most false alarms left are clients who mention a possibly serious symptom. My labelling guide says any symptom needs attention, yet I labelled several of these cases fine. The labels were not changed to suit any prompt.
 
 Model: `claude-haiku-5-5`, with the same settings for every run. All 11 runs cost $0.07 in total.
 
 ## Limits
 
 - The messages are made up. They do not come from real clients.
-- Brad labelled the cases. No coach or clinician did.
+- I labelled the cases. No coach or clinician did.
 - The score does not predict how such a tool would perform in a real coaching business.
 - The tool is not in use anywhere.
 - It does not give health advice. It only decides who a person should look at.
 - The sets are small, so results are shown as counts, not percentages.
-- Brad's written rules and his labels do not always agree, as described above.
-- Brad's second labelling pass, relabelling 15 practice cases a day later to measure his own consistency, is still to come. Its result will be added here.
+- My written rules and my labels do not always agree, as described above.
+- My second labelling pass, relabelling 15 practice cases a day later to measure my own consistency, is still to come. Its result will be added here.
 
 In a real project, the same method would use anonymised real conversations, labelled by the coaches.
 

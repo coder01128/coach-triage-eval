@@ -1,6 +1,6 @@
 # Labelling guide
 
-Brad answers these questions before labelling any case, then follows the answers while labelling.
+I answered these questions before labelling any case, then followed the answers while labelling.
 
 **Status:** answered on 18 December 2026, before any case was labelled.
 

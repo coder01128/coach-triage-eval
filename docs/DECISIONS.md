@@ -39,24 +39,24 @@ Short records of what was chosen, what was rejected, and what it costs.
 
 ## 6. The second pass uses practice cases only
 
-- **Choice:** the 15 cases Brad labels twice all come from the practice set.
+- **Choice:** the 15 cases I label twice all come from the practice set.
 - **Rejected:** drawing them from all 60 cases.
 - **Why:** comparing the two passes means reading the first labels, and held-out labels stay closed until the final score.
 - **Trade-off:** it says nothing directly about how consistent the held-out labels are.
 
 ## 7. Claude reviews the mistakes after Prompt B
 
-- **Choice:** from Prompt C on, Claude reads each version's mistakes and picks the next change. Brad's decision rule from the labelling guide picks the final prompt: a version replaces Prompt A only if misses do not go up and false alarms are 2 or fewer.
-- **Rejected:** waiting for Brad's written view after every version.
-- **Why:** Brad asked Claude to take this over on 18 December 2026. The rule he wrote before any run already decides the final prompt, so the choice stays his.
-- **Trade-off:** later changes rest on Claude's reading of the mistakes, not Brad's. Labels are still Brad's alone and were not changed.
+- **Choice:** from Prompt C on, Claude reads each version's mistakes and picks the next change. My decision rule from the labelling guide picks the final prompt: a version replaces Prompt A only if misses do not go up and false alarms are 2 or fewer.
+- **Rejected:** waiting for my written view after every version.
+- **Why:** I asked Claude to take this over on 18 December 2026. The rule I wrote before any run already decides the final prompt, so the choice stays mine.
+- **Trade-off:** later changes rest on Claude's reading of the mistakes, not mine. The labels are still mine alone and were not changed.
 
 ## 8. Prompt E is also scored on the held-out set, for comparison only
 
 - **Choice:** besides Prompt A, the final prompt, Prompt E is run three times on the held-out set and reported beside it.
 - **Rejected:** scoring only Prompt A.
 - **Why:** Prompt E had the fewest mistakes on the practice set. Scoring it on cases it never saw shows whether those gains hold or were fitted to the practice cases. This was decided and committed before any held-out run.
-- **Trade-off:** none for the result. The final prompt was fixed by Brad's rule before any held-out run, and the held-out scores cannot change it.
+- **Trade-off:** none for the result. The final prompt was fixed by my rule before any held-out run, and the held-out scores cannot change it.
 
 ## Small details
 

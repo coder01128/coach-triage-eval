@@ -1,4 +1,4 @@
-// Scores saved runs against Brad's labels. Counts, never percentages, misses first.
+// Scores saved runs against the labels. Counts, never percentages, misses first.
 //
 // Usage:
 //   node scripts/score.mjs                 scores every practice run
@@ -111,7 +111,7 @@ function printMistakes(run, labels, cases, score) {
     const c = caseById.get(id);
     const a = answerById.get(id);
     const kind = labels[id].label === 'ATTENTION' ? 'MISS' : 'FALSE ALARM';
-    console.log(`--- ${kind}: ${id} (${c.client}) | Brad: ${labels[id].label} | AI: ${a.label}`);
+    console.log(`--- ${kind}: ${id} (${c.client}) | Label: ${labels[id].label} | AI: ${a.label}`);
     console.log(`Week ${c.programmeWeek}, usually ${c.usualCheckIns}, last check-in ${c.daysSinceLastCheckIn} days ago`);
     for (const m of c.messages) console.log(`  [${m.daysAgo}d] ${m.from === 'coach' ? 'Coach' : c.client}: ${m.text}`);
     console.log(`  AI reason: ${a.reason ?? '(none)'}`);

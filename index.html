@@ -119,7 +119,7 @@
 
     <section aria-labelledby="h-versions">
       <h2 id="h-versions">How the prompt changed</h2>
-      <p>Each version changed one thing from the one before and was scored on the same 40 practice cases, with the same model and settings. Before any run, Brad set the bar for replacing Prompt A: misses must not go up, and false alarms must be <span id="fa-limit"></span> or fewer.</p>
+      <p>Each version changed one thing from the one before and was scored on the same 40 practice cases, with the same model and settings. Before any run, I set the bar for replacing Prompt A: misses must not go up, and false alarms must be <span id="fa-limit"></span> or fewer.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Prompt versions table"><table id="versions-table"></table></div>
     </section>
 
@@ -128,12 +128,12 @@
       <div class="limits">
         <ul class="points">
           <li>The chats are made up. They do not come from real clients.</li>
-          <li>Brad labelled the cases, not a coach or clinician. The labels are one person's judgement.</li>
+          <li>I labelled the cases myself, not a coach or clinician. The labels are one person's judgement.</li>
           <li>The score does not predict how such a tool would do in a real coaching business, and the tool is not in use anywhere.</li>
           <li>It gives no health advice. It only decides who the coach should look at.</li>
           <li>The sets are small, so results are counts, not percentages. With 20 held-out cases, one case either way is within the run-to-run wobble shown above.</li>
-          <li>Brad's written rules and his labels do not always agree. The guide says any symptom or medicine mention needs attention, yet several such cases are labelled fine. The labels were not changed to suit any prompt. A real project would settle this with the coaches first.</li>
-          <li>Brad's second labelling pass, which relabels 15 practice cases a day later to measure his own consistency, is still to come.</li>
+          <li>My written rules and my labels do not always agree. My guide says any symptom or medicine mention needs attention, yet I labelled several such cases fine. The labels were not changed to suit any prompt. A real project would settle this with the coaches first.</li>
+          <li>My second labelling pass, which relabels 15 practice cases a day later to measure my own consistency, is still to come.</li>
         </ul>
         <p>In a real project, the same method would use anonymised real conversations, labelled by the coaches.</p>
       </div>
@@ -263,7 +263,7 @@
         (a.quote ? '<br><span class="small">Quote: </span><span class="quote">“' + esc(a.quote) + '”</span>' : '') + '</li>';
     }).join('');
     return '<div class="detail-grid"><div>' +
-      '<ul class="facts"><li>Brad’s label: <strong class="lbl">' + c.label + '</strong></li><li>Week <strong>' + c.programmeWeek + '</strong></li><li>Usually checks in <strong>' + esc(c.usualCheckIns) + '</strong></li><li>Last check-in <strong>' + ago(c.daysSinceLastCheckIn) + '</strong></li></ul>' +
+      '<ul class="facts"><li>My label: <strong class="lbl">' + c.label + '</strong></li><li>Week <strong>' + c.programmeWeek + '</strong></li><li>Usually checks in <strong>' + esc(c.usualCheckIns) + '</strong></li><li>Last check-in <strong>' + ago(c.daysSinceLastCheckIn) + '</strong></li></ul>' +
       '<ol class="thread" aria-label="Chat, oldest first">' + thread + '</ol>' +
       (mainA && mainA.quote ? '<p class="small" style="margin-top:8px">Highlighted: the words ' + P(D.final) + ' quoted' + (c.set === 'heldout' ? ' in run 1' : '') + '.</p>' : '') +
       '</div><div><h3 style="margin-top:0">Answers</h3><ul class="answer-list">' + answers + '</ul></div></div>';
@@ -280,7 +280,7 @@
       if (!fm && fp && !k.miss && !k.fa) return false;
       return true;
     });
-    var head = '<caption class="small" style="font-weight:400">Answers shown as right or wrong against Brad’s label.</caption><thead><tr><th scope="col">Client</th><th scope="col">Set</th><th scope="col">Situation</th><th scope="col">Last client message</th><th scope="col">Brad</th>' +
+    var head = '<caption class="small" style="font-weight:400">Answers shown as right or wrong against my label.</caption><thead><tr><th scope="col">Client</th><th scope="col">Set</th><th scope="col">Situation</th><th scope="col">Last client message</th><th scope="col">My label</th>' +
       prompts.map(function (p) { return '<th scope="col">' + P(p) + '</th>'; }).join('') + '</tr></thead>';
     var cols = 5 + prompts.length;
     var body = list.map(function (c) {
@@ -308,7 +308,7 @@
 
   render();
   $('main').hidden = false;
-  $('meta').textContent = 'Model: ' + D.model + ', the same model and settings for every run. ' + D.runs.length + ' runs in total, costing $' + D.totalCostUsd.toFixed(3) + '. Made-up cases; labels by Brad.';
+  $('meta').textContent = 'Model: ' + D.model + ', the same model and settings for every run. ' + D.runs.length + ' runs in total, costing $' + D.totalCostUsd.toFixed(3) + '. Made-up cases, labelled by me.';
 })();
 </script>
 </body>
