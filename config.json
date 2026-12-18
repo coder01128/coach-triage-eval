@@ -9,6 +9,6 @@
   },
   "decisionRule": {
     "missesMayGoUp": false,
-    "maxFalseAlarmsOnPractice": null
+    "maxFalseAlarmsOnPractice": 2
   }
 }
