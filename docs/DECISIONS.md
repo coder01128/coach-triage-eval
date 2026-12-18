@@ -83,4 +83,8 @@ Short records of what was chosen, what was rejected, and what it costs.
 - The runner checks the model with `GET /v1/models/{id}` before every real run. If it is missing, it stops and lists the Haiku models that exist.
 - A broken answer gets one more try. Rate limits and server errors get up to 3 retries with a growing wait. Any other API error stops the run without saving a partial file.
 - Before `--final`, the runner reads only the file names of held-out results, never their contents, and the scorer does not open held-out labels.
+- The results page reads `data/page-data.js`, built by `build-page-data.mjs` with the same scoring code as `score.mjs`. A test checks every number on the page against the saved score files.
+- The page data holds only each answer's label, reason and quote, not the raw API replies, which stay in `results/`.
+- On the results page, a held-out case counts as a mistake for a prompt if any of its three runs got it wrong. The case table says so.
+- The case table scrolls sideways on narrow screens. An opened case stays inside the visible width.
 - The client's name can appear inside a chat, because coaches use names. It is never sent as a separate field.

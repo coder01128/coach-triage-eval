@@ -1,0 +1,11 @@
+{
+  "final": "a",
+  "comparison": "e",
+  "versions": [
+    { "prompt": "a", "change": "The first prompt, written before any labels existed. It explains the task, the two labels, what to weigh up and that a miss is worse than a false alarm.", "why": "A plain starting point." },
+    { "prompt": "b", "change": "Added the coach's rules from the labelling guide: 5 quiet days or more means attention, any symptom or medicine means attention, a reason for going quiet means fine, and a close call means attention.", "why": "Prompt A had never seen the rules the labels follow, and missed clients whose long silence fitted their usual rhythm." },
+    { "prompt": "c", "change": "When no rule applies, lean FINE unless something clearly needs the coach today.", "why": "Prompt B treated most cases no rule covered as close calls and flagged them." },
+    { "prompt": "d", "change": "The symptom rule now covers problems that could be serious and that the coach has not dealt with. Chest pain, a racing or pounding heart, fainting or stopping a prescribed medicine always count.", "why": "Every remaining false alarm in Prompt C was a symptom or medicine mention, including aches the coach had already answered." },
+    { "prompt": "e", "change": "A reason for going quiet stops counting once the time the client gave has passed.", "why": "Prompt D let \"two weeks off after an operation\" excuse 16 days of silence." }
+  ]
+}

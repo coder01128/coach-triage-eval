@@ -2,7 +2,7 @@
 
 How do you know whether an AI prompt is good enough, and whether a change made it better? This project answers that for one small task, with every case and every answer open to inspection.
 
-**Status:** in progress. All 60 cases are labelled. Prompt A has been scored on the 40 practice cases; improving it is next.
+**Status:** finished, apart from Brad's second labelling pass (see Limits). The results page is [index.html](index.html), which opens by double-click.
 
 ## What it measures
 
@@ -38,7 +38,36 @@ More detail: [labelling guide](docs/LABELLING-GUIDE.md), [eval log](docs/EVAL-LO
 
 ## Results
 
-Not done yet.
+Five prompt versions were tried on the 40 practice cases (10 needing attention, 30 fine). Before any run, Brad set the bar for replacing the first prompt: misses must not go up, and false alarms must be 2 or fewer. No version cleared it, so Prompt A stayed final.
+
+| Practice set | Misses | False alarms | Correct |
+|--------------|--------|--------------|---------|
+| Prompt A (final) | 4 of 10 | 11 of 30 | 25 of 40 |
+| Prompt B | 0 of 10 | 16 of 30 | 24 of 40 |
+| Prompt C | 1 of 10 | 9 of 30 | 30 of 40 |
+| Prompt D | 2 of 10 | 5 of 30 | 33 of 40 |
+| Prompt E | 1 of 10 | 6 of 30 | 33 of 40 |
+
+Then the 20 held-out cases (7 needing attention, 13 fine) were scored for the first time. Prompt A ran three times, and so did Prompt E, the best on practice, for comparison. Every run is shown.
+
+| Held-out set | Misses | False alarms | Correct |
+|--------------|--------|--------------|---------|
+| Prompt A, run 1 | 2 of 7 | 4 of 13 | 14 of 20 |
+| Prompt A, run 2 | 2 of 7 | 4 of 13 | 14 of 20 |
+| Prompt A, run 3 | 3 of 7 | 4 of 13 | 13 of 20 |
+| Prompt E, run 1 | 2 of 7 | 5 of 13 | 13 of 20 |
+| Prompt E, run 2 | 2 of 7 | 4 of 13 | 14 of 20 |
+| Prompt E, run 3 | 2 of 7 | 4 of 13 | 14 of 20 |
+
+No answer was unreadable in any run.
+
+What it shows:
+
+- Giving the model the coach's rules (Prompt B) fixed every missed long silence on the practice set. The later versions traded misses against false alarms.
+- On the practice set, Prompt E looked much better than Prompt A. On cases it had never seen, the two were about the same. The gains were mostly fitted to the practice cases. Without a held-out set, Prompt E would have looked like a clear win.
+- Most false alarms left are clients who mention a possibly serious symptom. Brad's labelling guide says any symptom needs attention, yet he labelled several of these cases fine. The labels were not changed to suit any prompt.
+
+Model: `claude-haiku-5-5`, with the same settings for every run. All 11 runs cost $0.07 in total.
 
 ## Limits
 
@@ -48,7 +77,8 @@ Not done yet.
 - The tool is not in use anywhere.
 - It does not give health advice. It only decides who a person should look at.
 - The sets are small, so results are shown as counts, not percentages.
-- How consistently Brad labels the same case twice: not done yet.
+- Brad's written rules and his labels do not always agree, as described above.
+- Brad's second labelling pass, relabelling 15 practice cases a day later to measure his own consistency, is still to come. Its result will be added here.
 
 In a real project, the same method would use anonymised real conversations, labelled by the coaches.
 
@@ -90,4 +120,8 @@ Score every saved run:
 node scripts/score.mjs
 ```
 
-Building the results page: not done yet.
+Rebuild the data for the results page after new runs:
+
+```
+node scripts/build-page-data.mjs
+```

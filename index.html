@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach Triage Eval: results</title>
+<meta name="description" content="An eval of AI prompts that decide which health coaching clients need contact today: 60 labelled made-up cases, five prompt versions, and a held-out score.">
+<style>
+  :root {
+    --text: #111827;
+    --muted: #374151;
+    --line: #9ca3af;
+    --soft: #f3f4f6;
+    --accent: #1e3a8a;
+    --accent-hover: #172554;
+    --focus: #b45309;
+    --right: #166534;
+    --wrong: #991b1b;
+    --client-bg: #e0e7ff;
+    --mark: #fde68a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: #fff; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
+  h2 { font-size: 21px; margin: 40px 0 10px; padding-top: 14px; border-top: 2px solid var(--text); }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p { margin: 0 0 10px; max-width: 72ch; }
+  .lead { font-size: 18px; }
+  .small { font-size: 14px; color: var(--muted); }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-hover); }
+  a:focus-visible, button:focus-visible, select:focus-visible, .scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  ul.points { margin: 8px 0 12px; padding-left: 20px; max-width: 72ch; }
+  ul.points li { margin-bottom: 6px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  caption { text-align: left; font-weight: 700; padding: 0 0 6px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  thead th { border-bottom: 2px solid var(--text); font-size: 14px; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; margin: 6px 0 14px; }
+  .scroll > table { min-width: 560px; }
+  tr.group td { background: var(--soft); font-weight: 700; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; border: 1px solid var(--text); border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin: 10px 0 6px; }
+  .filters label { display: flex; flex-direction: column; font-size: 14px; font-weight: 700; gap: 3px; }
+  select { font: inherit; font-weight: 400; padding: 6px 8px; border: 2px solid var(--accent); border-radius: 6px; background: #fff; color: var(--text); cursor: pointer; min-width: 150px; }
+  select:hover { background: #eef2ff; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; border: 2px solid var(--accent); padding: 6px 12px; background: #fff; color: var(--accent); }
+  button:hover { background: #eef2ff; }
+
+  #cases { min-width: 900px; }
+  #cases tbody tr.row { cursor: pointer; }
+  #cases tbody tr.row:hover td { background: #f9fafb; }
+  #cases tbody tr.row.open td { background: #eef2ff; }
+  button.open-case { border: 2px solid var(--accent); padding: 3px 8px; font-weight: 700; text-align: left; white-space: nowrap; }
+  .preview { color: var(--muted); min-width: 20ch; max-width: 32ch; }
+  .res { white-space: nowrap; font-weight: 700; font-size: 14px; }
+  .res.right { color: var(--right); }
+  .res.wrong { color: var(--wrong); }
+  .res.none { color: var(--muted); font-weight: 400; }
+  .lbl { font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
+
+  td.detail { background: #fff !important; padding: 14px 10px 22px; border-bottom: 2px solid var(--text); cursor: auto; }
+  /* The case table scrolls sideways on narrow screens. Keep the opened case inside the visible width. */
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; position: sticky; left: 10px; width: min(1068px, calc(100vw - 52px)); }
+  @media (max-width: 760px) { .detail-grid { grid-template-columns: 1fr; } }
+  .facts { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; color: var(--muted); }
+  .facts strong { color: var(--text); }
+  .thread { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .msg { max-width: 92%; padding: 7px 10px; border-radius: 8px; background: var(--soft); align-self: flex-start; }
+  .msg.client { background: var(--client-bg); align-self: flex-end; }
+  .who { font-size: 13px; color: var(--muted); }
+  .who strong { color: var(--text); }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  mark { background: var(--mark); color: var(--text); padding: 0 2px; border-bottom: 2px solid var(--text); }
+  .answer-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .answer-list li { border-left: 4px solid var(--line); padding: 2px 0 2px 10px; font-size: 15px; }
+  .answer-list li.wrong { border-left-color: var(--wrong); }
+  .answer-list li.right { border-left-color: var(--right); }
+  .answer-list .quote { font-style: italic; }
+
+  .limits { border: 2px solid var(--text); padding: 6px 18px 10px; margin-top: 10px; }
+  footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .notice { border: 2px solid var(--wrong); color: var(--wrong); padding: 10px 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Coach Triage Eval</h1>
+    <p class="lead" id="lead">Loading the results…</p>
+  </header>
+
+  <main id="main" hidden>
+    <section aria-labelledby="h-result">
+      <h2 id="h-result">The final score, on 20 cases kept back until the end</h2>
+      <p>Misses come first: a client who needed the coach and was told <span class="lbl">FINE</span>. Each prompt was run three times, and every run is shown.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Held-out score table"><table id="heldout-table"></table></div>
+      <h3>What it shows</h3>
+      <ul class="points" id="findings"></ul>
+    </section>
+
+    <section aria-labelledby="h-cases">
+      <h2 id="h-cases">Every case and every answer</h2>
+      <p>Select a client to read the full chat, each prompt's answer and its reason. On held-out cases, a prompt counts as having made a mistake if any of its three runs did.</p>
+      <div class="filters">
+        <label>Set<select id="f-set"></select></label>
+        <label>Situation<select id="f-situation"></select></label>
+        <label>Mistakes<select id="f-mistake"></select></label>
+        <label>Made by<select id="f-prompt"></select></label>
+        <button type="button" id="f-reset">Clear filters</button>
+      </div>
+      <p class="small" id="count" aria-live="polite"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Table of all cases"><table id="cases"></table></div>
+    </section>
+
+    <section aria-labelledby="h-versions">
+      <h2 id="h-versions">How the prompt changed</h2>
+      <p>Each version changed one thing from the one before and was scored on the same 40 practice cases, with the same model and settings. Before any run, Brad set the bar for replacing Prompt A: misses must not go up, and false alarms must be <span id="fa-limit"></span> or fewer.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Prompt versions table"><table id="versions-table"></table></div>
+    </section>
+
+    <section aria-labelledby="h-limits">
+      <h2 id="h-limits">Limits</h2>
+      <div class="limits">
+        <ul class="points">
+          <li>The chats are made up. They do not come from real clients.</li>
+          <li>Brad labelled the cases, not a coach or clinician. The labels are one person's judgement.</li>
+          <li>The score does not predict how such a tool would do in a real coaching business, and the tool is not in use anywhere.</li>
+          <li>It gives no health advice. It only decides who the coach should look at.</li>
+          <li>The sets are small, so results are counts, not percentages. With 20 held-out cases, one case either way is within the run-to-run wobble shown above.</li>
+          <li>Brad's written rules and his labels do not always agree. The guide says any symptom or medicine mention needs attention, yet several such cases are labelled fine. The labels were not changed to suit any prompt. A real project would settle this with the coaches first.</li>
+          <li>Brad's second labelling pass, which relabels 15 practice cases a day later to measure his own consistency, is still to come.</li>
+        </ul>
+        <p>In a real project, the same method would use anonymised real conversations, labelled by the coaches.</p>
+      </div>
+    </section>
+  </main>
+
+  <p class="notice" id="no-data" hidden>The results data did not load. Make sure <code>data/page-data.js</code> sits next to this page.</p>
+
+  <footer>
+    <p>Code, cases, labels and every raw answer: <a href="https://github.com/coder01128/coach-triage-eval" target="_blank" rel="noopener">the GitHub repository</a>. The method is in the <a href="https://github.com/coder01128/coach-triage-eval/blob/main/docs/EVAL-LOG.md" target="_blank" rel="noopener">eval log</a> and the <a href="https://github.com/coder01128/coach-triage-eval/blob/main/docs/LABELLING-GUIDE.md" target="_blank" rel="noopener">labelling guide</a>.</p>
+    <p class="small" id="meta"></p>
+  </footer>
+</div>
+
+<script src="data/page-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.PAGE_DATA;
+  if (!D) { document.getElementById('no-data').hidden = false; document.getElementById('lead').textContent = ''; return; }
+
+  var FA_LIMIT = 2;
+  var REPO = 'https://github.com/coder01128/coach-triage-eval/blob/main/';
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var P = function (p) { return 'Prompt ' + p.toUpperCase(); };
+  var $ = function (id) { return document.getElementById(id); };
+  var of = function (x) { return x.count + ' of ' + x.of; };
+  var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+  var runsOf = function (prompt, set) { return D.runs.filter(function (r) { return r.prompt === prompt && r.set === set; }); };
+  var prompts = D.versions.map(function (v) { return v.prompt; });
+
+  function result(label, truth) {
+    if (label === truth) return { cls: 'right', text: '✓ Right' };
+    if (label === 'INVALID') return { cls: 'wrong', text: '✗ Invalid' + (truth === 'ATTENTION' ? ', counts as miss' : '') };
+    return truth === 'ATTENTION' ? { cls: 'wrong', text: '✗ Miss' } : { cls: 'wrong', text: '✗ False alarm' };
+  }
+
+  // Lead and headline
+  var finalH = runsOf(D.final, 'heldout');
+  var compH = runsOf(D.comparison, 'heldout');
+  var finalP = runsOf(D.final, 'practice')[0];
+  var compP = runsOf(D.comparison, 'practice')[0];
+  $('lead').textContent = 'An AI reads one client’s recent chat with a health coach and decides whether the coach should contact them today. Five prompt versions were tried on ' + D.counts.practice + ' labelled practice cases. None cleared the bar set in advance, so the first prompt stayed final. On ' + D.counts.heldout + ' cases kept back until the end, it missed ' + finalH.map(function (r) { return r.score.misses.count; }).join(', ') + ' of ' + finalH[0].score.misses.of + ' clients who needed the coach in its three runs.';
+
+  var h = '<thead><tr><th scope="col">Run</th><th scope="col" class="num">Misses</th><th scope="col" class="num">False alarms</th><th scope="col" class="num">Correct</th><th scope="col" class="num">Unreadable answers</th></tr></thead><tbody>';
+  [[D.final, 'final prompt', finalH], [D.comparison, 'best on practice, shown for comparison', compH]].forEach(function (g) {
+    h += '<tr class="group"><td colspan="5">' + P(g[0]) + ' (' + g[1] + ')</td></tr>';
+    g[2].forEach(function (r) {
+      h += '<tr><th scope="row">' + P(r.prompt) + ', run ' + r.run + '</th><td class="num"><strong>' + of(r.score.misses) + '</strong></td><td class="num">' + of(r.score.falseAlarms) + '</td><td class="num">' + of(r.score.correct) + '</td><td class="num">' + r.score.invalid.count + '</td></tr>';
+    });
+  });
+  $('heldout-table').innerHTML = '<caption>Held-out set: ' + D.counts.heldout + ' cases, ' + D.counts.heldoutAttention + ' needing attention</caption>' + h + '</tbody>';
+
+  var sum = function (rs, k) { return rs.map(function (r) { return r.score[k].count; }).join(', '); };
+  $('findings').innerHTML = [
+    'On the practice set, ' + P(D.comparison) + ' made far fewer mistakes than ' + P(D.final) + ': ' + plural(compP.score.misses.count, 'miss', 'misses') + ' and ' + plural(compP.score.falseAlarms.count, 'false alarm', 'false alarms') + ', against ' + finalP.score.misses.count + ' and ' + finalP.score.falseAlarms.count + '.',
+    'On cases neither had seen, they were about the same: misses ' + sum(finalH, 'misses') + ' for ' + P(D.final) + ' and ' + sum(compH, 'misses') + ' for ' + P(D.comparison) + '; false alarms ' + sum(finalH, 'falseAlarms') + ' against ' + sum(compH, 'falseAlarms') + '.',
+    'So the practice gains were mostly fitted to the practice cases, not learned as a better rule. That is what a held-out set is for: without it, ' + P(D.comparison) + ' would have looked like a clear win.',
+    'Giving the model the coach’s rules fixed the missed long silences straight away. The rest of the work was a trade between misses and false alarms, and most false alarms left are clients who mention a possibly serious symptom.'
+  ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+
+  // Versions table
+  $('fa-limit').textContent = String(FA_LIMIT);
+  var vh = '<thead><tr><th scope="col">Version</th><th scope="col">The one change</th><th scope="col">Why</th><th scope="col" class="num">Misses</th><th scope="col" class="num">False alarms</th><th scope="col" class="num">Correct</th></tr></thead><tbody>';
+  D.versions.forEach(function (v) {
+    var r = runsOf(v.prompt, 'practice')[0];
+    var tag = v.prompt === D.final ? '<span class="tag">Final</span>' : (v.prompt === D.comparison ? '<span class="tag">Best on practice</span>' : '');
+    vh += '<tr><th scope="row"><a href="' + REPO + 'prompts/' + v.prompt + '.md" target="_blank" rel="noopener">' + P(v.prompt) + '</a>' + tag + '</th><td>' + esc(v.change) + '</td><td>' + esc(v.why) + '</td><td class="num"><strong>' + of(r.score.misses) + '</strong></td><td class="num">' + of(r.score.falseAlarms) + '</td><td class="num">' + of(r.score.correct) + '</td></tr>';
+  });
+  $('versions-table').innerHTML = '<caption>Practice set: ' + D.counts.practice + ' cases, ' + D.counts.practiceAttention + ' needing attention</caption>' + vh + '</tbody>';
+
+  // Filters
+  function fill(sel, opts) { sel.innerHTML = opts.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join(''); }
+  var situations = Array.from(new Set(D.cases.map(function (c) { return c.situation; }))).sort();
+  fill($('f-set'), [['', 'All sets'], ['heldout', 'Held-out'], ['practice', 'Practice']]);
+  fill($('f-situation'), [['', 'All situations']].concat(situations.map(function (s) { return [s, s]; })));
+  fill($('f-mistake'), [['', 'All cases'], ['fa', 'False alarms'], ['miss', 'Misses']]);
+  fill($('f-prompt'), [['', 'Any prompt']].concat(prompts.map(function (p) { return [p, P(p)]; })));
+
+  function mistakesOf(c, prompt) {
+    var kinds = {};
+    c.answers.forEach(function (a) {
+      if (prompt && a.prompt !== prompt) return;
+      if (a.label === c.label) return;
+      if (c.label === 'ATTENTION') kinds.miss = true; else if (a.label === 'ATTENTION') kinds.fa = true;
+    });
+    return kinds;
+  }
+
+  function cell(c, prompt) {
+    var as = c.answers.filter(function (a) { return a.prompt === prompt; });
+    if (!as.length) return '<td><span class="res none">Not run</span></td>';
+    if (as.length === 1) { var r = result(as[0].label, c.label); return '<td><span class="res ' + r.cls + '">' + r.text + '</span></td>'; }
+    var wrong = as.filter(function (a) { return a.label !== c.label; });
+    if (!wrong.length) return '<td><span class="res right">✓ Right ×' + as.length + '</span></td>';
+    var r2 = result(wrong[0].label, c.label);
+    return '<td><span class="res wrong">' + r2.text + ' ' + wrong.length + ' of ' + as.length + '</span></td>';
+  }
+
+  function lastClient(c) {
+    var m = c.messages.filter(function (x) { return x.from === 'client'; }).pop();
+    var t = m ? m.text : '';
+    return t.length > 70 ? t.slice(0, 68).replace(/\s+\S*$/, '') + '…' : t;
+  }
+
+  function highlight(text, quote) {
+    if (!quote) return esc(text);
+    var words = quote.trim().split(/\s+/).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    var m = new RegExp(words.join('\\s+'), 'i').exec(text);
+    if (!m) return esc(text);
+    return esc(text.slice(0, m.index)) + '<mark>' + esc(m[0]) + '</mark>' + esc(text.slice(m.index + m[0].length));
+  }
+
+  function detail(c) {
+    var mainA = c.answers.filter(function (a) { return a.prompt === D.final; })[0];
+    var ago = function (d) { return d === 0 ? 'today' : d === 1 ? '1 day ago' : d + ' days ago'; };
+    var thread = c.messages.map(function (m) {
+      var who = m.from === 'coach' ? 'Coach' : c.client;
+      var body = m.from === 'client' && mainA ? highlight(m.text, mainA.quote) : esc(m.text);
+      return '<li class="msg ' + m.from + '"><div class="who"><strong>' + esc(who) + '</strong>, ' + ago(m.daysAgo) + '</div><div class="text">' + body + '</div></li>';
+    }).join('');
+    var answers = c.answers.map(function (a) {
+      var r = result(a.label, c.label);
+      var runTxt = c.answers.filter(function (x) { return x.prompt === a.prompt; }).length > 1 ? ', run ' + a.run : '';
+      return '<li class="' + r.cls + '"><strong>' + P(a.prompt) + runTxt + ':</strong> <span class="lbl">' + esc(a.label) + '</span> <span class="res ' + r.cls + '">' + r.text + '</span><br>' +
+        (a.reason ? esc(a.reason) : '<em>No reason given.</em>') +
+        (a.quote ? '<br><span class="small">Quote: </span><span class="quote">“' + esc(a.quote) + '”</span>' : '') + '</li>';
+    }).join('');
+    return '<div class="detail-grid"><div>' +
+      '<ul class="facts"><li>Brad’s label: <strong class="lbl">' + c.label + '</strong></li><li>Week <strong>' + c.programmeWeek + '</strong></li><li>Usually checks in <strong>' + esc(c.usualCheckIns) + '</strong></li><li>Last check-in <strong>' + ago(c.daysSinceLastCheckIn) + '</strong></li></ul>' +
+      '<ol class="thread" aria-label="Chat, oldest first">' + thread + '</ol>' +
+      (mainA && mainA.quote ? '<p class="small" style="margin-top:8px">Highlighted: the words ' + P(D.final) + ' quoted' + (c.set === 'heldout' ? ' in run 1' : '') + '.</p>' : '') +
+      '</div><div><h3 style="margin-top:0">Answers</h3><ul class="answer-list">' + answers + '</ul></div></div>';
+  }
+
+  var open = {};
+  function render() {
+    var fs = $('f-set').value, fsit = $('f-situation').value, fm = $('f-mistake').value, fp = $('f-prompt').value;
+    var list = D.cases.filter(function (c) {
+      if (fs && c.set !== fs) return false;
+      if (fsit && c.situation !== fsit) return false;
+      var k = mistakesOf(c, fp);
+      if (fm && !k[fm]) return false;
+      if (!fm && fp && !k.miss && !k.fa) return false;
+      return true;
+    });
+    var head = '<caption class="small" style="font-weight:400">Answers shown as right or wrong against Brad’s label.</caption><thead><tr><th scope="col">Client</th><th scope="col">Set</th><th scope="col">Situation</th><th scope="col">Last client message</th><th scope="col">Brad</th>' +
+      prompts.map(function (p) { return '<th scope="col">' + P(p) + '</th>'; }).join('') + '</tr></thead>';
+    var cols = 5 + prompts.length;
+    var body = list.map(function (c) {
+      var isOpen = !!open[c.id];
+      var row = '<tr class="row' + (isOpen ? ' open' : '') + '" data-id="' + c.id + '"><td><button type="button" class="open-case" aria-expanded="' + isOpen + '" aria-controls="d-' + c.id + '">' + (isOpen ? '▾ ' : '▸ ') + esc(c.client) + '</button></td><td>' + (c.set === 'heldout' ? 'Held-out' : 'Practice') + '</td><td>' + esc(c.situation) + '</td><td class="preview">' + esc(lastClient(c)) + '</td><td class="lbl">' + c.label + '</td>' +
+        prompts.map(function (p) { return cell(c, p); }).join('') + '</tr>';
+      if (isOpen) row += '<tr id="d-' + c.id + '"><td class="detail" colspan="' + cols + '">' + detail(c) + '</td></tr>';
+      return row;
+    }).join('');
+    $('cases').innerHTML = head + '<tbody>' + (body || '<tr><td colspan="' + cols + '">No case matches these filters.</td></tr>') + '</tbody>';
+    $('count').textContent = 'Showing ' + list.length + ' of ' + D.cases.length + ' cases.';
+  }
+
+  $('cases').addEventListener('click', function (e) {
+    var tr = e.target.closest('tr.row');
+    if (!tr) return;
+    var id = tr.getAttribute('data-id');
+    open[id] = !open[id];
+    render();
+    var btn = document.querySelector('tr.row[data-id="' + id + '"] button.open-case');
+    if (btn) btn.focus();
+  });
+  ['f-set', 'f-situation', 'f-mistake', 'f-prompt'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('f-reset').addEventListener('click', function () { ['f-set', 'f-situation', 'f-mistake', 'f-prompt'].forEach(function (id) { $(id).value = ''; }); render(); });
+
+  render();
+  $('main').hidden = false;
+  $('meta').textContent = 'Model: ' + D.model + ', the same model and settings for every run. ' + D.runs.length + ' runs in total, costing $' + D.totalCostUsd.toFixed(3) + '. Made-up cases; labels by Brad.';
+})();
+</script>
+</body>
+</html>

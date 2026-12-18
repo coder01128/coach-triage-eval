@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build-label-data": "node scripts/build-label-data.mjs",
+    "build-page-data": "node scripts/build-page-data.mjs",
     "check-secrets": "node scripts/check-secrets.mjs",
     "import-labels": "node scripts/import-labels.mjs",
     "run-eval": "node --env-file=.env scripts/run-eval.mjs",
