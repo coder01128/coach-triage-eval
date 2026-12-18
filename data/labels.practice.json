@@ -1,0 +1,202 @@
+{
+  "case-003": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-004": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-005": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-006": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-007": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-008": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-009": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-011": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-013": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-014": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-016": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-017": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-019": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-022": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-023": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-024": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-026": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-027": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-028": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-029": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-031": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-032": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-033": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-035": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-039": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-040": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-041": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-042": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-043": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-045": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-046": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-047": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-050": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-051": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-053": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-054": {
+    "label": "ATTENTION",
+    "unsure": false,
+    "note": ""
+  },
+  "case-055": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-057": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-058": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  },
+  "case-059": {
+    "label": "FINE",
+    "unsure": false,
+    "note": ""
+  }
+}

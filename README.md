@@ -2,7 +2,7 @@
 
 How do you know whether an AI prompt is good enough, and whether a change made it better? This project answers that for one small task, with every case and every answer open to inspection.
 
-**Status:** in progress. The cases, the split, the first prompt and the labelling page are done. Nothing has been labelled or scored yet.
+**Status:** in progress. All 60 cases are labelled. No prompt has been scored yet.
 
 ## What it measures
 
