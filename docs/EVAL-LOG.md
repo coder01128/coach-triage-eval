@@ -82,7 +82,41 @@ One entry per prompt version. Scores are counts, misses first. Every version is 
 - **Decision rule met:** no. Misses are 2 against Prompt A's 4, but false alarms are 5, above the limit of 2.
 - **Keep or drop:** not final. The next version builds on it.
 
-## Later versions
+## Prompt E
+
+- **What failed in the version before:** rule 4 let an old reason excuse a silence long after the time the client gave had passed (case-029: two weeks off after an operation, then 16 days quiet).
+- **The one change made:** rule 4 now says a reason stops counting once the time the client gave has passed. See [e.md](../prompts/e.md)
+- **The reason:** "two weeks off my feet" does not explain day 16.
+- **Run:** `results/e-practice-run1.json`, 18 December 2026, 40 calls, no retries, cost $0.0097.
+
+|              | Prompt D | Prompt E |
+|--------------|----------|----------|
+| Misses       | 2 of 10  | 1 of 10  |
+| False alarms | 5 of 30  | 6 of 30  |
+| Correct      | 33 of 40 | 33 of 40 |
+| Invalid      | 0 of 40  | 0 of 40  |
+| Bad quotes   | 0 of 39  | 0 of 38  |
+
+- **Miss fixed:** case-029. Left: case-054.
+- **New false alarm:** case-051 (a client chasing a link the coach promised). Left as before: case-043, case-045, case-057, case-058, case-059.
+- **Decision rule met:** no. Misses are 1 against Prompt A's 4, but false alarms are 6, above the limit of 2.
+- **Keep or drop:** not final.
+
+## Final prompt
+
+Five versions is the limit, so improving stops here. Brad's decision rule, written before any run, says a version replaces Prompt A only if misses do not go up and false alarms are 2 or fewer. No version met it, so **Prompt A stays the final prompt**.
+
+| Practice set | Misses | False alarms | Correct |
+|--------------|--------|--------------|---------|
+| Prompt A     | 4 of 10 | 11 of 30 | 25 of 40 |
+| Prompt B     | 0 of 10 | 16 of 30 | 24 of 40 |
+| Prompt C     | 1 of 10 | 9 of 30  | 30 of 40 |
+| Prompt D     | 2 of 10 | 5 of 30  | 33 of 40 |
+| Prompt E     | 1 of 10 | 6 of 30  | 33 of 40 |
+
+What the versions showed: telling the model the coach's rules fixed the missed silences, and the rest of the work was trading false alarms against misses. Most of the false alarms left are cases where the client mentions a possibly serious symptom, such as a tight chest or a pounding heart, which the labels mark FINE but the labelling guide's symptom rule would flag. The labels were not changed to close that gap. A real project would settle it with the coaches before relabelling.
+
+## Template for a new version
 
 Each new version copies this template:
 

@@ -51,6 +51,13 @@ Short records of what was chosen, what was rejected, and what it costs.
 - **Why:** Brad asked Claude to take this over on 18 December 2026. The rule he wrote before any run already decides the final prompt, so the choice stays his.
 - **Trade-off:** later changes rest on Claude's reading of the mistakes, not Brad's. Labels are still Brad's alone and were not changed.
 
+## 8. Prompt E is also scored on the held-out set, for comparison only
+
+- **Choice:** besides Prompt A, the final prompt, Prompt E is run three times on the held-out set and reported beside it.
+- **Rejected:** scoring only Prompt A.
+- **Why:** Prompt E had the fewest mistakes on the practice set. Scoring it on cases it never saw shows whether those gains hold or were fitted to the practice cases. This was decided and committed before any held-out run.
+- **Trade-off:** none for the result. The final prompt was fixed by Brad's rule before any held-out run, and the held-out scores cannot change it.
+
 ## Small details
 
 - A check-in is any message from the client. So "days since last check-in" is always the age of the client's last message, and `validate-cases.mjs` checks this.
