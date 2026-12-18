@@ -65,6 +65,7 @@ Type these in a terminal in the project folder. Each works once its ticket is do
 | `node scripts/check-secrets.mjs` | Looks for keys in files and git history | 01 |
 | `node scripts/make-split.mjs` | Makes the practice and held-out split once | 02 |
 | `node scripts/validate-cases.mjs` | Checks the cases and the split | 02 |
+| `node scripts/build-label-data.mjs` | Writes the data file for the labelling page | 03 |
 | `node scripts/import-labels.mjs` | Splits a label download into the two label files | 03 |
 | `node --test` | Runs all the tests | 02 |
 | `node --env-file=.env scripts/run-eval.mjs --prompt a --set practice` | Runs a prompt over a set of cases | 04 |

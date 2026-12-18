@@ -8,3 +8,6 @@ private/
 
 # Label downloads contain held-out labels
 labels-export*.json
+
+# Local editor and preview settings
+.claude/

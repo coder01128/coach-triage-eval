@@ -7,7 +7,9 @@
     "node": ">=20.6"
   },
   "scripts": {
+    "build-label-data": "node scripts/build-label-data.mjs",
     "check-secrets": "node scripts/check-secrets.mjs",
+    "import-labels": "node scripts/import-labels.mjs",
     "test": "node --test",
     "validate-cases": "node scripts/validate-cases.mjs"
   }

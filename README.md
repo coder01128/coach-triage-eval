@@ -2,7 +2,7 @@
 
 How do you know whether an AI prompt is good enough, and whether a change made it better? This project answers that for one small task, with every case and every answer open to inspection.
 
-**Status:** in progress. The cases, the split and the first prompt are written. Nothing has been labelled or scored yet.
+**Status:** in progress. The cases, the split, the first prompt and the labelling page are done. Nothing has been labelled or scored yet.
 
 ## What it measures
 
@@ -73,5 +73,7 @@ Run the tests:
 ```
 node --test
 ```
+
+The labelling page, `label.html`, opens by double-click. Its answers stay in your browser until you download them.
 
 Running a prompt, scoring it and building the results page: not done yet.

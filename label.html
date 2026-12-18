@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Label cases</title>
+<style>
+  :root {
+    --text: #111827;
+    --muted: #374151;
+    --line: #9ca3af;
+    --button: #1e3a8a;
+    --button-hover: #172554;
+    --focus: #b45309;
+    --coach-bg: #f3f4f6;
+    --client-bg: #e0e7ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: #fff;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+  header { border-bottom: 1px solid var(--line); }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0; }
+  p { margin: 0 0 8px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .grow { flex: 1; }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 2px solid var(--button);
+    padding: 8px 14px;
+    background: #fff;
+    color: var(--button);
+  }
+  button:hover { background: #eef2ff; }
+  button.primary { background: var(--button); color: #fff; }
+  button.primary:hover { background: var(--button-hover); border-color: var(--button-hover); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  button:disabled, button:disabled:hover { cursor: not-allowed; color: #4b5563; border-color: #6b7280; border-style: dashed; background: #fff; }
+  button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #fff; font-weight: 700; }
+
+  .notice { border: 2px solid #b91c1c; color: #7f1d1d; padding: 10px 12px; border-radius: 6px; margin: 12px 0; }
+  .help { color: var(--muted); font-size: 14px; }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 14px; padding: 0; list-style: none; color: var(--muted); }
+  .facts strong { color: var(--text); }
+
+  .thread { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 85%; padding: 8px 12px; border-radius: 10px; }
+  .msg.coach { background: var(--coach-bg); align-self: flex-start; }
+  .msg.client { background: var(--client-bg); align-self: flex-end; }
+  .who { font-size: 13px; color: var(--muted); }
+  .who strong { color: var(--text); }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 12px; }
+  .answers button { padding: 18px 10px; font-size: 18px; }
+  .extra { display: grid; gap: 8px; margin-bottom: 12px; }
+  label.tick { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  label.tick input { width: 18px; height: 18px; cursor: pointer; }
+  textarea { font: inherit; width: 100%; min-height: 60px; padding: 8px; border: 1px solid #6b7280; border-radius: 6px; color: var(--text); }
+  kbd { font: 13px ui-monospace, Consolas, monospace; border: 1px solid #6b7280; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Label cases</h1>
+    <div class="bar">
+      <button type="button" id="mode-first">First pass</button>
+      <button type="button" id="mode-second">Second pass</button>
+      <span class="grow"></span>
+      <button type="button" class="primary" id="download">Download labels</button>
+    </div>
+    <p id="progress" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="notice" class="notice" role="alert" hidden></div>
+  <p id="mode-help" class="help"></p>
+
+  <section id="case" aria-labelledby="case-title">
+    <h2 id="case-title"></h2>
+    <ul class="facts" id="facts"></ul>
+    <ol class="thread" id="thread"></ol>
+
+    <p><strong>Does this client need the coach's attention today?</strong></p>
+    <div class="answers">
+      <button type="button" class="primary" id="answer-attention">Needs attention <kbd>A</kbd></button>
+      <button type="button" class="primary" id="answer-fine">Fine <kbd>F</kbd></button>
+    </div>
+    <div class="extra">
+      <label class="tick"><input type="checkbox" id="unsure"> Not sure</label>
+      <label for="note">Note (optional)</label>
+      <textarea id="note"></textarea>
+    </div>
+    <div class="bar">
+      <button type="button" id="back">&larr; Back</button>
+      <button type="button" id="next">Next &rarr;</button>
+      <span class="grow"></span>
+      <button type="button" id="first-open">Go to first unanswered</button>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <h2 id="end-title"></h2>
+    <p id="end-text"></p>
+    <div class="bar">
+      <button type="button" id="end-back">&larr; Back</button>
+      <button type="button" id="end-open">Go to first unanswered</button>
+      <button type="button" class="primary" id="end-download">Download labels</button>
+    </div>
+  </section>
+
+  <p class="help">Keys: <kbd>A</kbd> needs attention, <kbd>F</kbd> fine, <kbd>&larr;</kbd> back, <kbd>&rarr;</kbd> next. Keys do nothing while you type a note. Answers are saved in this browser after every click.</p>
+</main>
+
+<noscript><p class="wrap">This page needs JavaScript.</p></noscript>
+<script src="data/label-data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var MODES = {
+    first: {
+      key: 'coach-triage-eval:labels:first:v1',
+      file: 'labels-export.json',
+      name: 'First pass',
+      help: 'Label every case. The order is random. You can go back and change an answer.'
+    },
+    second: {
+      key: 'coach-triage-eval:labels:second:v1',
+      file: 'labels-export-second-pass.json',
+      name: 'Second pass',
+      help: 'Label these cases again, without looking at your first answers. Do this at least a day after the first pass.'
+    }
+  };
+  var MODE_KEY = 'coach-triage-eval:labels:mode:v1';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var data = window.LABEL_DATA;
+  if (!data || !Array.isArray(data.cases)) {
+    showNotice('The case data did not load. Keep data/label-data.js next to this page, in a folder called data.');
+    $('case').hidden = true;
+    return;
+  }
+  var byId = {};
+  data.cases.forEach(function (c) { byId[c.id] = c; });
+
+  var mode = readStored(MODE_KEY) === 'second' ? 'second' : 'first';
+  var state = loadState();
+
+  // ---------- storage ----------
+
+  function readStored(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function shuffled(ids) {
+    var list = ids.slice();
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+
+  function idsForMode() {
+    return mode === 'second' ? data.secondPass.slice() : data.cases.map(function (c) { return c.id; });
+  }
+
+  function loadState() {
+    var ids = idsForMode();
+    var saved = null;
+    try { saved = JSON.parse(readStored(MODES[mode].key) || 'null'); } catch (e) { saved = null; }
+    var valid = saved && Array.isArray(saved.order) && saved.order.length === ids.length &&
+      ids.every(function (id) { return saved.order.indexOf(id) !== -1; });
+    if (!valid) return { order: shuffled(ids), index: 0, answers: {} };
+    saved.answers = saved.answers || {};
+    saved.index = Math.min(Math.max(0, saved.index | 0), ids.length);
+    return saved;
+  }
+
+  function save() {
+    try {
+      window.localStorage.setItem(MODES[mode].key, JSON.stringify(state));
+      window.localStorage.setItem(MODE_KEY, mode);
+      hideNotice();
+    } catch (e) {
+      showNotice('Could not save in this browser. Download your labels now so nothing is lost.');
+    }
+  }
+
+  // ---------- helpers ----------
+
+  function showNotice(text) { var n = $('notice'); n.textContent = text; n.hidden = false; }
+  function hideNotice() { $('notice').hidden = true; }
+
+  function ago(days) {
+    if (days === 0) return 'today';
+    return days === 1 ? '1 day ago' : days + ' days ago';
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function answerFor(id) {
+    if (!state.answers[id]) state.answers[id] = { label: null, unsure: false, note: '' };
+    return state.answers[id];
+  }
+
+  function labelledCount() {
+    return state.order.filter(function (id) { return state.answers[id] && state.answers[id].label; }).length;
+  }
+
+  function firstOpenIndex() {
+    for (var i = 0; i < state.order.length; i++) {
+      var a = state.answers[state.order[i]];
+      if (!a || !a.label) return i;
+    }
+    return -1;
+  }
+
+  // ---------- drawing ----------
+
+  function render() {
+    var total = state.order.length;
+    var done = labelledCount();
+
+    $('mode-first').setAttribute('aria-pressed', String(mode === 'first'));
+    $('mode-second').setAttribute('aria-pressed', String(mode === 'second'));
+    $('mode-help').textContent = MODES[mode].help;
+    $('progress').textContent = MODES[mode].name + ': ' + done + ' of ' + total + ' labelled.';
+    $('first-open').disabled = $('end-open').disabled = firstOpenIndex() === -1;
+
+    var atEnd = state.index >= total;
+    $('case').hidden = atEnd;
+    $('end').hidden = !atEnd;
+
+    if (atEnd) {
+      var all = done === total;
+      $('end-title').textContent = all ? 'All ' + total + ' cases labelled' : 'End of the list';
+      $('end-text').textContent = all
+        ? 'Download your labels and keep the file as it is.'
+        : (total - done) + ' of ' + total + ' cases still have no answer.';
+      return;
+    }
+
+    var c = byId[state.order[state.index]];
+    var a = state.answers[c.id] || { label: null, unsure: false, note: '' };
+
+    $('case-title').textContent = 'Case ' + (state.index + 1) + ' of ' + total + ': ' + c.client;
+
+    var facts = $('facts');
+    facts.textContent = '';
+    [['Programme week', String(c.programmeWeek)],
+     ['Usually checks in', c.usualCheckIns],
+     ['Last check-in', ago(c.daysSinceLastCheckIn)]].forEach(function (f) {
+      var li = el('li', null, f[0] + ': ');
+      li.appendChild(el('strong', null, f[1]));
+      facts.appendChild(li);
+    });
+
+    var thread = $('thread');
+    thread.textContent = '';
+    c.messages.forEach(function (m) {
+      var li = el('li', 'msg ' + m.from);
+      var who = el('div', 'who');
+      who.appendChild(el('strong', null, m.from === 'coach' ? 'Coach' : c.client));
+      who.appendChild(document.createTextNode(', ' + ago(m.daysAgo)));
+      li.appendChild(who);
+      li.appendChild(el('div', 'text', m.text));
+      thread.appendChild(li);
+    });
+
+    setChosen($('answer-attention'), 'Needs attention', 'A', a.label === 'ATTENTION');
+    setChosen($('answer-fine'), 'Fine', 'F', a.label === 'FINE');
+    $('unsure').checked = !!a.unsure;
+    $('note').value = a.note || '';
+    $('back').disabled = state.index === 0;
+  }
+
+  function setChosen(button, text, key, chosen) {
+    button.setAttribute('aria-pressed', String(chosen));
+    button.textContent = (chosen ? '✓ ' : '') + text + ' ';
+    button.appendChild(el('kbd', null, key));
+  }
+
+  // ---------- actions ----------
+
+  function choose(label) {
+    if (state.index >= state.order.length) return;
+    var a = answerFor(state.order[state.index]);
+    a.label = label;
+    a.unsure = $('unsure').checked;
+    a.note = $('note').value;
+    a.at = new Date().toISOString();
+    state.index += 1;
+    save();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function go(index) {
+    state.index = Math.min(Math.max(0, index), state.order.length);
+    save();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function saveExtras() {
+    if (state.index >= state.order.length) return;
+    var a = answerFor(state.order[state.index]);
+    a.unsure = $('unsure').checked;
+    a.note = $('note').value;
+    save();
+  }
+
+  function switchMode(next) {
+    if (next === mode) return;
+    mode = next;
+    state = loadState();
+    save();
+    render();
+  }
+
+  function download() {
+    var labels = {};
+    state.order.forEach(function (id) {
+      var a = state.answers[id];
+      if (a && (a.label || a.unsure || a.note)) {
+        labels[id] = { label: a.label || null, unsure: !!a.unsure, note: a.note || '' };
+      }
+    });
+    var file = {
+      format: 'coach-triage-eval-labels',
+      version: 1,
+      mode: mode,
+      exportedAt: new Date().toISOString(),
+      labels: labels
+    };
+    var done = labelledCount();
+    if (done < state.order.length) {
+      showNotice('Downloaded, but only ' + done + ' of ' + state.order.length + ' cases are labelled. The import needs all of them.');
+    }
+    var blob = new Blob([JSON.stringify(file, null, 2) + '\n'], { type: 'application/json' });
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = MODES[mode].file;
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); link.remove(); }, 1000);
+  }
+
+  $('answer-attention').addEventListener('click', function () { choose('ATTENTION'); });
+  $('answer-fine').addEventListener('click', function () { choose('FINE'); });
+  $('back').addEventListener('click', function () { go(state.index - 1); });
+  $('end-back').addEventListener('click', function () { go(state.index - 1); });
+  $('next').addEventListener('click', function () { go(state.index + 1); });
+  $('first-open').addEventListener('click', function () { go(firstOpenIndex()); });
+  $('end-open').addEventListener('click', function () { go(firstOpenIndex()); });
+  $('download').addEventListener('click', download);
+  $('end-download').addEventListener('click', download);
+  $('mode-first').addEventListener('click', function () { switchMode('first'); });
+  $('mode-second').addEventListener('click', function () { switchMode('second'); });
+  $('unsure').addEventListener('change', saveExtras);
+  $('note').addEventListener('input', saveExtras);
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var key = e.key.toLowerCase();
+    if (key === 'a') choose('ATTENTION');
+    else if (key === 'f') choose('FINE');
+    else if (e.key === 'ArrowLeft' && state.index > 0) go(state.index - 1);
+    else if (e.key === 'ArrowRight') go(state.index + 1);
+    else return;
+    e.preventDefault();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

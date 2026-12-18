@@ -52,7 +52,13 @@ Short records of what was chosen, what was rejected, and what it costs.
 - Prompt A tells the model that a miss is worse than a false alarm. Leaving out something already known would have made it weaker on purpose.
 - Prompt A holds only the instructions. The case itself is sent separately, in the same layout for every prompt version.
 - `.gitattributes` makes every machine use the same line endings. Otherwise an unchanged prompt could look changed.
-
 - `check-secrets.mjs` also scans new files that git does not track yet, as long as they are not ignored. This catches a key before it is committed, not only after.
 - `config.json` holds `null` for anything not decided yet. Scripts must stop if they need a value that is still `null`.
 - `package.json` lists a script only once that script exists.
+- The 15 second-pass cases are picked once, from a fixed seed, when `label-data.js` is made. The page then shows them in a random order.
+- The labelling page saves each pass separately in the browser, so the second pass cannot show first-pass answers.
+- Both answer buttons look the same, so the page does not nudge towards either answer.
+- The labelling page never shows case IDs, because the IDs follow the order of the situations.
+- The import refuses to replace labels that are already imported. Its error messages name case IDs only, never a label.
+- The downloads are called `labels-export.json` and `labels-export-second-pass.json`, so `.gitignore` keeps both out of the repo.
+- `label.html` was tested in a local preview server as well as from `file://`, because the preview pane cannot load a page's neighbouring files from `file://`.
