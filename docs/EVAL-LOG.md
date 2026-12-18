@@ -62,6 +62,26 @@ One entry per prompt version. Scores are counts, misses first. Every version is 
 - **Decision rule met:** no. Against Prompt A, misses are down (1 against 4), but false alarms are 9, above the limit of 2.
 - **Keep or drop:** not final. The next version builds on it, because it has the fewest mistakes so far.
 
+## Prompt D
+
+- **What failed in the version before:** rule 3 made every symptom or medicine mention ATTENTION, including a sore calf the coach had already answered and tiredness. All 9 of Prompt C's false alarms were symptom or medicine cases.
+- **The one change made:** rule 3 now covers symptoms or medicine problems that could be serious and that the coach has not dealt with. Chest pain, a racing or pounding heart, fainting or stopping a prescribed medicine always count. See [d.md](../prompts/d.md)
+- **The reason:** a coach needs to act on a worrying sign today, not on every ache. The serious signs were kept on purpose, even where the labels say FINE, because a prompt that waves through chest pain would be the wrong lesson.
+- **Run:** `results/d-practice-run1.json`, 18 December 2026, 40 calls, no retries, cost $0.0104.
+
+|              | Prompt C | Prompt D |
+|--------------|----------|----------|
+| Misses       | 1 of 10  | 2 of 10  |
+| False alarms | 9 of 30  | 5 of 30  |
+| Correct      | 30 of 40 | 33 of 40 |
+| Invalid      | 0 of 40  | 0 of 40  |
+| Bad quotes   | 0 of 39  | 0 of 39  |
+
+- **New miss:** case-054, a shoulder that clicks without pain, which the coach had already answered.
+- **False alarms fixed:** case-028, case-039, case-047, case-055. Left: case-043 (tight chest), case-045 (pounding heart), case-057 (out of a prescribed medicine), case-058 (swollen calf), case-059 (unsure about a new tablet).
+- **Decision rule met:** no. Misses are 2 against Prompt A's 4, but false alarms are 5, above the limit of 2.
+- **Keep or drop:** not final. The next version builds on it.
+
 ## Later versions
 
 Each new version copies this template:

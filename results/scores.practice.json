@@ -134,5 +134,44 @@
       "of": 39,
       "cases": []
     }
+  },
+  "d-practice-run1": {
+    "prompt": "d",
+    "set": "practice",
+    "run": 1,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 2,
+      "of": 10,
+      "cases": [
+        "case-029",
+        "case-054"
+      ]
+    },
+    "falseAlarms": {
+      "count": 5,
+      "of": 30,
+      "cases": [
+        "case-043",
+        "case-045",
+        "case-057",
+        "case-058",
+        "case-059"
+      ]
+    },
+    "correct": {
+      "count": 33,
+      "of": 40
+    },
+    "invalid": {
+      "count": 0,
+      "of": 40,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 39,
+      "cases": []
+    }
   }
 }
