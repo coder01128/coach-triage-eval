@@ -2,7 +2,7 @@
 
 How do you know whether an AI prompt is good enough, and whether a change made it better? This project answers that for one small task, with every case and every answer open to inspection.
 
-**Status:** finished, apart from Brad's second labelling pass (see Limits). The results page is [index.html](index.html), which opens by double-click.
+**Status:** finished, apart from Brad's second labelling pass (see Limits). **Results page:** [coach-triage-eval.vercel.app](https://coach-triage-eval.vercel.app/). The same page is [index.html](index.html) in this repo, which also opens by double-click.
 
 ## What it measures
 
