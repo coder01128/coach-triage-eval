@@ -81,6 +81,7 @@
       <button type="button" id="mode-first">First pass</button>
       <button type="button" id="mode-second">Second pass</button>
       <span class="grow"></span>
+      <button type="button" id="restart">Start again</button>
       <button type="button" class="primary" id="download">Download labels</button>
     </div>
     <p id="progress" aria-live="polite"></p>
@@ -375,6 +376,16 @@
   $('next').addEventListener('click', function () { go(state.index + 1); });
   $('first-open').addEventListener('click', function () { go(firstOpenIndex()); });
   $('end-open').addEventListener('click', function () { go(firstOpenIndex()); });
+  $('restart').addEventListener('click', function () {
+    var question = 'Delete all ' + MODES[mode].name.toLowerCase() + ' answers in this browser and start again in a new random order?' +
+      '\n\nThis cannot be undone. Download your labels first if you might want them.';
+    if (!window.confirm(question)) return;
+    try { window.localStorage.removeItem(MODES[mode].key); } catch (e) { /* save() below reports storage problems */ }
+    state = { order: shuffled(idsForMode()), index: 0, answers: {} };
+    save();
+    render();
+    window.scrollTo(0, 0);
+  });
   $('download').addEventListener('click', download);
   $('end-download').addEventListener('click', download);
   $('mode-first').addEventListener('click', function () { switchMode('first'); });
