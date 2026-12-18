@@ -20,7 +20,7 @@ One entry per prompt version. Scores are counts, misses first. Every version is 
 
 - **Misses:** case-004, case-023, case-053, case-054
 - **False alarms:** case-003, case-013, case-028, case-031, case-032, case-039, case-042, case-045, case-055, case-057, case-058
-- **What failed:** to be written after Brad's view of the mistakes.
+- **What failed:** the labels follow the coach's rules: a client quiet for 5 days or more needs attention, however often they usually check in, and a client in recent contact can wait. Prompt A has never seen those rules. It reacts to mood and health worries in the chat, even when the client was in touch a day or two ago (most of the false alarms). It also forgives a long silence when it fits the client's usual rhythm (three of the four misses).
 
 ## Later versions
 
