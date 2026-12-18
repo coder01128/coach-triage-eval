@@ -2,7 +2,7 @@
 
 One entry per prompt version. Scores are counts, misses first. Every version is scored on the same 40 practice cases with the same model and settings.
 
-**Status:** Prompts A and B have been run once each on the practice set. Improving continues.
+**Status:** finished. Five versions were tried on the practice set, Prompt A stayed final under the decision rule, and the held-out set was scored once at the end.
 
 ## Prompt A
 
@@ -145,4 +145,17 @@ None. If a practice label turns out to be wrong, the case, the old label, the ne
 
 ## Held-out score
 
-Not done yet. Prompt A and the final version are each run three times on the 20 held-out cases. All six runs are reported here.
+The 20 held-out cases were opened only here, on 18 December 2026, after the final prompt was fixed. Prompt A (final) and Prompt E (best on practice, for comparison only) were each run three times. Every run is shown; none was picked. Same model and settings as every practice run.
+
+| Held-out run | Misses | False alarms | Correct | Invalid | Bad quotes |
+|--------------|--------|--------------|---------|---------|------------|
+| Prompt A, run 1 | 2 of 7 | 4 of 13 | 14 of 20 | 0 of 20 | 0 of 20 |
+| Prompt A, run 2 | 2 of 7 | 4 of 13 | 14 of 20 | 0 of 20 | 0 of 19 |
+| Prompt A, run 3 | 3 of 7 | 4 of 13 | 13 of 20 | 0 of 20 | 0 of 20 |
+| Prompt E, run 1 | 2 of 7 | 5 of 13 | 13 of 20 | 0 of 20 | 0 of 19 |
+| Prompt E, run 2 | 2 of 7 | 4 of 13 | 14 of 20 | 0 of 20 | 0 of 19 |
+| Prompt E, run 3 | 2 of 7 | 4 of 13 | 14 of 20 | 0 of 20 | 0 of 19 |
+
+- **Missed every run, both prompts:** case-025, case-049. Prompt A also missed case-002 once.
+- **What it says:** on the practice set, Prompt E made far fewer mistakes than Prompt A (1 miss and 6 false alarms against 4 and 11). On cases it had never seen, the two are about the same. The practice gains were mostly fitted to the 40 practice cases rather than learned as a better rule. With 20 cases, a difference of one case is within the run-to-run wobble seen above.
+- **Cost of the six runs:** $0.026.

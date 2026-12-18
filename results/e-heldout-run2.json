@@ -1,0 +1,1023 @@
+{
+  "prompt": "e",
+  "set": "heldout",
+  "run": 2,
+  "model": "claude-haiku-5-5",
+  "promptHash": "ab7d1bab766ab3726286effdaf32d1e582ea372e17b3710c36037f8b8b63002e",
+  "promptFile": "prompts/e.md",
+  "runSettings": {
+    "model": "claude-haiku-5-5",
+    "settings": {
+      "apiVersion": "2026-10-21",
+      "maxTokens": 4000,
+      "effort": "medium",
+      "thinking": "adaptive (model default, not sent)"
+    },
+    "answerSchema": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": [
+            "ATTENTION",
+            "FINE"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "reason",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "caseTextVersion": 1
+  },
+  "startedAt": "2026-12-18T09:15:57.221Z",
+  "finishedAt": "2026-12-18T09:16:12.214Z",
+  "usage": {
+    "input_tokens": 26752,
+    "output_tokens": 4666
+  },
+  "costUsd": 0.005008,
+  "answers": [
+    {
+      "caseId": "case-001",
+      "label": "ATTENTION",
+      "reason": "Client has not checked in for 12 days, well past the 5-day threshold, and the coach's last message five days ago went unanswered.",
+      "quote": null,
+      "attempts": [
+        {
+          "at": "2026-12-18T09:15:58.208Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNWpoaG3Bn2dno5pYF",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"ATTENTION\", \"reason\": \"Client has not checked in for 12 days, well past the 5-day threshold, and the coach's last message five days ago went unanswered.\", \"quote\": null}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1349,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 67,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-002",
+      "label": "ATTENTION",
+      "reason": "It has been 11 days since the client's last check-in, which is over the 5-day threshold, and the coach's last message has gone unanswered for 10 days.",
+      "quote": "93.8 this week. slow but its moving",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:15:58.836Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNWwW4G11yGEqo76ud",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"ATTENTION\", \"reason\": \"It has been 11 days since the client's last check-in, which is over the 5-day threshold, and the coach's last message has gone unanswered for 10 days.\", \"quote\": \"93.8 this week. slow but its moving\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1327,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 88,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-010",
+      "label": "FINE",
+      "reason": "Client checked in yesterday, is on her usual weekly rhythm, reports doing some walks, and says all is good with no symptoms, tasks due today, or dated questions.",
+      "quote": "All good here coach, chat next week",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:15:58.839Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNWsn9Wws1FmKPAdGP",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"Client checked in yesterday, is on her usual weekly rhythm, reports doing some walks, and says all is good with no symptoms, tasks due today, or dated questions.\", \"quote\": \"All good here coach, chat next week\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1300,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 89,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-012",
+      "label": "ATTENTION",
+      "reason": "It has been 5 days since the client's last check-in, which meets the 5-day threshold, and they have not replied to the coach's last question.",
+      "quote": "Sorry been hectic, will check and let you know",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:00.232Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNanvb4n2icgirPRX9",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQSgQgKEAgkGAI4AUIIdGhpbmtpbmcSDPSMLhMlCIqO+LBYWRoM3iHGrAC+G4lBWzaoIjA15k59LouqY52VA2waE3ZjVcJ/FXKZ3TmOXUCl3NBlzCbrkfypVGGPSUfU8SH62IQqngcB2Ldn3gfQOKqs6+oKdW6Y7/4QGGQ48l/M8rGEJuE2Dn7psxJWK7FXBec0UetAVAVXom4ZyB/i8eyagAvUzLiMxL7tgC3B5w5vsZ+iP8KQLVT1FQqXRfY8jjt4ePot6ugAle/vfRD+0rLeDjbm3P+7T7ySimHrc7yUsCLIG/xHqdOHVUMhwcLJ0PpVsTGmai43EDwNsmqc0436wtpP2zB/dd+gLMn88DGfbgPgUteTE4EBieXB0p15j67Yehu6/N4BOSijpYs9Df8QWOsKwqy7fhTtDR5Ut+VPxUDn6ESA8Q7/m8sI0cZJuhiaUSu+GZIvmOuqZwDURNypMKuZ93L+6913zbd5ydXg5xg9Ir8iI8FLHk3TSynDLKX3LN4jWhCQ8YPqVhEnsIUl9flEobx3JftTRnhkagw94SsCeLVst6Yauvwar2O0Ibiyop1tBZ47ddfrZLo1t4sJcoUmiuUAKst09RnPJq0wP0HOL16r7hqJlif71Wr1yKe8Lt3D7fl6YS4sd/f0zHH7Ois9sOB1Beg2mcstiKooHMS6gq9UIZBsy29TKkM8MCG75cX+bqbJte061bSt5DBU4X3NCxbJSRzZcccdYwZZ1fugAMqGUU47ZobtMSFO7CgXIQKWqXDZP13xEIjs3n18qPigVqzMkbGrc/wvCe8DLUCDlkwIv+m5Z7XrqWEf4iZmPDueiNHd7AohzOfjWbBBh/+/eml5gzmCOITTJ3qyEY1XXWH92sP3yGiK/3r9IN4c/eLKCx/IGvBpOqnxonUM2Jf2G1h4McoywRetsZUoV0jHlM+dTYcl2Mu8aBI7ACshlfwYkoFZy4sO/MLZjoZOS/fketlfZr5xR66uEcZgarANI5FhZKc13mwLq6jA5CX4cVBG1L+dgVfps14G0NK1H/MXTUw+qYAXtkbNse1JR6raTvJJAZ0IZ5lJ5Cgv04PLBSscnFZZ6JMS8uAiVYEq6fyo8w608bk5nMGbldMEt4qjJVy0zwy1JTBQwdT6Pq8S2zoOwkDdX+6os+obH1eAa2zptwoTewKkpjpUjkn1xPDBNjaWVOFryfV4/fPFtniyan6ztVD/h6C+KKxvad3LsWvUG8XIJ/3M8pzZ9dMOjVAh3ESb+T7h3ECH/4AOl0st8hQ69Xtw86Vb4UZ2Hx0tejeqTPXYHZNBlZK1kfwryQ7ZbVKiTSQthMmKOUIHG0id/gwvS2VW7/ISh+tcCQf9CfwprRgB"
+              },
+              {
+                "type": "text",
+                "text": "{\"label\": \"ATTENTION\", \"reason\": \"It has been 5 days since the client's last check-in, which meets the 5-day threshold, and they have not replied to the coach's last question.\", \"quote\": \"Sorry been hectic, will check and let you know\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1361,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 229,
+              "output_tokens_details": {
+                "thinking_tokens": 145
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-015",
+      "label": "FINE",
+      "reason": "Client is unhappy about giving up sugar in tea but is still complying and has not reported any safety concern, a task due today, or a date-bound question; 2 days since last check-in is below the 5-day threshold.",
+      "quote": "Day 9. Still hate it.",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:00.166Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNdh3sLQGKBzUgYRYu",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"Client is unhappy about giving up sugar in tea but is still complying and has not reported any safety concern, a task due today, or a date-bound question; 2 days since last check-in is below the 5-day threshold.\", \"quote\": \"Day 9. Still hate it.\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1362,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 100,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-018",
+      "label": "ATTENTION",
+      "reason": "The client feels the programme was not made for them and says the coach has broken a similar promise before, which is a clear risk of dropping out and needs a reply today.",
+      "quote": "You said that last month also",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:01.655Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNdZNBpCDkUes1waGJ",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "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"
+              },
+              {
+                "type": "text",
+                "text": "{\"label\": \"ATTENTION\", \"reason\": \"The client feels the programme was not made for them and says the coach has broken a similar promise before, which is a clear risk of dropping out and needs a reply today.\", \"quote\": \"You said that last month also\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1327,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 420,
+              "output_tokens_details": {
+                "thinking_tokens": 340
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-020",
+      "label": "FINE",
+      "reason": "Client checked in 2 days ago with a joking, upbeat tone about gym sessions, no symptoms, no agreed task due today, and no time-sensitive date mentioned.",
+      "quote": "Going agen pray for me",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:01.240Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNjNN2gK64Pjgs7iZm",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"Client checked in 2 days ago with a joking, upbeat tone about gym sessions, no symptoms, no agreed task due today, and no time-sensitive date mentioned.\", \"quote\": \"Going agen pray for me\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1312,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 89,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-021",
+      "label": "ATTENTION",
+      "reason": "It has been 7 days since Yusuf's last check-in, which meets the 5-day threshold, and his coach's message from 4 days ago has had no reply. He also said his diet is \"in the bin\", which the coach may want to check on.",
+      "quote": "Normal? Never heard of him",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:02.612Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNjmg8V2MQJUFN4CsR",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQSiwkKEAgkGAI4AUIIdGhpbmtpbmcSDF62nuvjc+xAoJo0ehoMyS/DgFrINn5fZJJWIjAwi8bs6uP9wDCtLxU4ZN8KY3WMyguZUrMosprFcXD1IGUBFvqhXRzlrFeCwqYNcFAqqAhFFLXtS6aXK+1+awef3s19qxC5hjRi9aX30g4FK+gsA+D6weEY20t9Eu9XDLixNosXZ4/EG6xvII+1tL+iHBQ7kyIQiZwnksm8osQe5TqWUPZYuU7+z1QJphTinpRpB+VQibBeC0cpsfqfuZHUViIHRHmwNPAafHVq/lqrabi9Y/qdvtByFqwRufzxMNV6T3miQILcuYiQtzTKzwsqpmTPeQIUQt2kV+BF3k5cPsBIFM+o2vtkd+CQeOhbMkDsyxu3mxGW8dhFvbH5MtMQXZY7oBv2+/96ki2sLYtLFZT4QEg5M2GZGfSbNWDPRcjy1cLbacu/AFSv3e8wWKwvMoUWidUgyDn+1eYRM1CT+V2sgK63FONq3PJCK28MskcjppVhnK5v5PMIk93hOrmKR1fskmYiM1wMmg1I9ggM8PP+GvJkS2YaaIylwGHksRuYyJxMqjKAO1qqKObpa8lQ9ZYLJeQzUjn9m4ugWghIfdrXqCJhxkQMjR5Pc7TPBSeCEXO2G9srnlPWhJ7CdW0vrbdPvRBZDK0QUxFNlKujMdmcIs/5Walq+bfHvmsj/QS+oyhiIHjy47bQBNKjWhmWAwWzNstVQLYXkxbT0Dhh7Wr5F+WcR7OoiGHUdtHM+FovdiHPuh0Xfua3xo9TstA2DVXcCulaBTBvoF/HkfG9eVrDyM7euCrPUNn4VqwC+4KAd7KqCCkt0OoNCBKdKbb60asAvIPWWZdN07XqQJJwngTP6/LGfGbapVaFKgO8muZXsnxO28ccNIWwmlmG5TNVyeXI+91/0/1429NWuHwkYe07kCFtMZ+3eM3ZSTsFBwmlpE74u/N1OA4Fwa9MW6sGrSssEMhZZ5s8sLmH2TQ+7naGGCLycU4lhqJdU17PK59+i4lFcllLRYGmmWjF0LMw+5Q+JIQmFgcQhrKwG6S46pj5GumsZ8HwjvOPtYEpa1uu53uDnSffjBxLqEZpcgaiB0swv36Dc3itili3hPual+4/VTPCMZO3sXy7e8VisQrwpZQ2dtLWsoM7+z4w/ydMOktPKZPtWiA/JWszSeOYAkuZ9iH+BiuRewDUq/3CMSAXsTXze5J+G9g4oumOGz9LrS8j4Kwp4T5ZX0t72DK+wlBfJrggzr5OomZpaof+a9MopdUF5kQcW8NTcZiihxRcAamS5QU6BQ53c7xwKqwVuJjFLwxidiGZUlx2AmdKnrL7uMVuiMJgxxUqBnK2YddzRcufVvEUCyE3F0O7NNW486zJqOcdA0SWEyNclGGgIVWCth7bc9OdD2xY+oZz/1poMJVNszMfXcenZ36uj/W2M4hKC0iy3ep8lAEe73iEanQO0nlTGfGmCIy+XqKGbqj1sEz/P0tCtOIuosDfrap3Y53K4XszMAsLEfpZnPvYgquj1DjCFERnzHNvPhgB"
+              },
+              {
+                "type": "text",
+                "text": "{\"label\": \"ATTENTION\", \"reason\": \"It has been 7 days since Yusuf's last check-in, which meets the 5-day threshold, and his coach's message from 4 days ago has had no reply. He also said his diet is \\\"in the bin\\\", which the coach may want to check on.\", \"quote\": \"Normal? Never heard of him\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1339,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 320,
+              "output_tokens_details": {
+                "thinking_tokens": 208
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-025",
+      "label": "FINE",
+      "reason": "The client told the coach they would be away for 2 weeks with poor signal and will check in when back; that window has not yet passed, so the long gap is expected.",
+      "quote": "Coach I am going home to the Eastern Cape for 2 weeks, signal is bad there",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:03.073Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNp1QtQFPmujFJWCfR",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQSzwgKEAgkGAI4AUIIdGhpbmtpbmcSDNVBUlWBMrcX8+dsvhoMb2JGgULFcAJzNWTPIjAtHDNmGx4Qc5cVYGNow3ovEuBAumz+sc4LN52911zb1dv8H03AFFyQnyPtYoRlJsUq7AcEJIrNmwgloEjbdzq403etxuj26TPmJhIxKruzFFIUmOoOBkvSglOeYDbdTXax0BZ2NWNe5fVnLc4QyFyL63nmSOhBzDSoseBWjw8TcXoyiaMa6bQrrVsNBIUi0+9ZAdysGoiffZzuENM0TnNw64KzbbjxlCx3ROCzdcaIIO35QkiPKiPSY+t+WbX0CQD06sr/I+YUMHIVOlknU7aHGKXIQ8ctWR6uhjdivXsGf5YdKRBXjXChpE5Fd3aVt4EjgJhaVsR+WXYPp8vSqSUH8psuoKRW6kWf4HTg8d03Yp17xP7Cmosk190Jqo/aA7ihO6tfxnmelEV+5i8DstY9hf2tZjJNLsYApv5e4Jc3C2QkJJ1r1c5YCqc+XqB3KdlOj7nxj3IK9b6ZytXEEha+KBfXdb/kkqrnfsLq8IK/8Qj1MtLP6O0h30ZRuNLaJLSo9wPoQVYKIcMBhDq3/qe4BLpC3gQOP9aNxFyIlxx4pXaytyBwDuhmAZ9i73+4nn23K/bI1Zrabi66b6LGGQg8foz95S9u9OAXG03o6hlJEMvaRXSO2T6ufJ5yKT5aROMjAIvV6emGe+oA6jgeLFYKUKYkMUIBcLAuI4StMcRuRXKdlvlSOnIyd5OFU1QcDkRDRa472JNxDyIyEYXDWE270FkofMNY3UdPbPGKnBEiDfY3WOKiVFyFVQPzMrLBcCyjqBdhi4gTq6aaAmTl8Vc6zbZh8F4HwFslvIJVj0/nU1KHQHd8VQbWe9d+67gcF9PmS/l0jWQJqcdvyIH2CXOU1d8PUfqJobxMXxgTWI4DjorVl3kc1MPaRPlPayDBMiMTgEvlZtUmrPHqSN8QnK5jX8dCB45aWWVEn+B1HBjyXopTF3bcI3TsoLQVGPycVWIIg521czcFAehnEJiWfsHgMDPVxtanPeEAOR3sPTPn7GYRzrAlQsvZnKfVadG9hzt6oSyh6OUEtJ46wUB/isnc63h5vTP0d9f77n+kIZm1Xv6gJ0JF1b6fyvt/xochfOFos/TWAKEq0z5cRc4UdgdhEeHW2N4khabLXLWVEp5t7zy3JMHDc3GwTMIHiQiW4UbRMXF8RokkpXy9c5zvy5wAKa35s5tMFdrS7gJOEwnXRimceNYSQXhFvVkLUrVhR9LHyjhPIcqWU1esPdBOX+q7s7v8wrbPYYBLtXFxqdBjv/SPfC7vLFhWHyVzbHxn35KRCD8ZAndSdOicqqqjTmhC3VoPfE88rDLdrwFhVNa2Dg1DXfB75x6G0DsBysKLbMw12X0+AsQP2umZ+e5NB3ykJ9Ucm11eF4vDXz6n7f9phV89Fdcj+ZLlPzy9EwPBnRgB"
+              },
+              {
+                "type": "text",
+                "text": "{\"label\":\"FINE\",\"reason\":\"The client told the coach they would be away for 2 weeks with poor signal and will check in when back; that window has not yet passed, so the long gap is expected.\",\"quote\":\"Coach I am going home to the Eastern Cape for 2 weeks, signal is bad there\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1318,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 287,
+              "output_tokens_details": {
+                "thinking_tokens": 188
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-030",
+      "label": "ATTENTION",
+      "reason": "It has been 5 days since the client's last check-in, which meets the 5-day threshold, and no reason for going quiet was given.",
+      "quote": "Maybe. Let me see how the first week goes",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:03.842Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNqbfWbShs9RCKrBho",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQSrQkKEAgkGAI4AUIIdGhpbmtpbmcSDKiN3xeJpXdQMupwUBoMkUMiTUVaDnSTQCDtIjDKNdighSW4nivzFXQhkuOAjhUICR92ID+jL6WQ36JSXLd17oHw21Rh7qcAwagqaOIqygjfvQi5nVAUVowCj7ueANoxwz5XGrJe7bQcqgbnvKpqTnhK6sCmOygmAE2sdfm9cT32jqDQTv+rCnG5MpZeVZpX/CIUq5cpnb578IX8P+rjiXY/B3VWxUka2dYgRRoVykOY7oNc4KM0XWFhFIj4Pf6ypyiWxrIHqFK9aQ53mcmluSQZ8A0OJz6JYWF6gXmjyhrFrBNavz9N7N3v8EgZZosagUIWz6NDY3dPglmDwZ/2XGqhWqfy5VRMbqpSzWLIi/KFz1FQaMrXNgFLGBUyORjAVUn6OtCSsLfVi0a3tVQ3XBltWSuxLksb+wPbK9W0+Ecq91p8TMBcmxZswQBbrPEDiR323EZWJ1r7ZT5KUkS9+LkkbQzUjypGYPN2x1VwCoVzow69YkFjavNKnrZh4jgcqTh32pVcq7Z/w09Pq3oRXXGudaoZn6z2OJcphf02M9bL/dVBMPbL7Ppv+lzAMwA2NMO54kk4GSlSbZLLjJAGCVAZqda60mZ9MIINUZ0+NTbqZL5K5Hexguxeuwob0BP1D5dM3BTVBfgD26xvrk5TnreLvXlsr9tF8Xn/j7miMPS2+ZXfQUUIWz2mHnGlxAvqnSByWhmU5x50iz/w8GZtrhsRNiIxp4HkkHvVBsespq38lHcru8WNEtdjfTANA8L/Y1e92TBIeKqrBD0qev+GUFChOPVYgR2BZWquJw78/2Xs+1Ijq+JyRUZVFf9OAOVEusWSw+F08v1ZodzGEaS9uocnSsFa7quFVwfI6Uimu242AtXIuMnqJooPX+nNR8fB+hDL1zWinT0tuzHhKBGd7EbkrRS7a3hkjXKuasrxtJBsicwd/vgAL/b/aB0pwZToRWfCdWbu6rMx5QPfDxr+c2FSfi09klVQIqSXyhcdhKEmGn9QWRoRZ0RZ9Dm97ZkvCNTAonIhnIPsA+uJ7B4OdgrgPlTTDFKVeC2kuoasoqORfB2EF6vUQlamIEIWsJdgjiFDvYgPUFZGvATXkqMe7DQcC+YAK3NF5zRcJYaLV7o47HUoYZJButDuAoqg115hcPURjviEfnjTD1RrtnNbO3F3u25vubEpBkBpKIdUx0FXoCMl1MeOSahQ4gO3CNvH83lrz2fEud+6PnTtu07w7pomy2MnuJRb57ECu4vrpdq7v1ldsVAGJ6piazICciyf1xD5l60s1DupadVvJ27QYm3UUWRXXXLNjRcSabNaNl1i9DOLTVqKu0v87kSA003iBCzfNbEYmb68t+r3DcKHKyab0/g9X8s75mE5JJ5LCPrZoQ986kQsmS/JpFTLp8nBytDICmAknv0/PrOneQgBJN575j8gaCQPQAks0xMk6QFREnoIvY7oCrFH8tcKBY3S8RBl2k+i+01BxoeXuM9N6OaNFnm2vaQmheC8HV/yNB/p2GW4rlpKVDaBVyIvs9498Bk7hPVT7i5luLPC26aGVi5ACIsjCsUTHWsYAQ=="
+              },
+              {
+                "type": "text",
+                "text": "{\"label\":\"ATTENTION\",\"reason\":\"It has been 5 days since the client's last check-in, which meets the 5-day threshold, and no reason for going quiet was given.\",\"quote\":\"Maybe. Let me see how the first week goes\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1318,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 290,
+              "output_tokens_details": {
+                "thinking_tokens": 210
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-034",
+      "label": "ATTENTION",
+      "reason": "The client has not checked in for 7 days, and the bereavement gave no return time, so the coach's unanswered question about the funeral should be followed up today.",
+      "quote": "Lost my gran on the weekend. She raised me",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:07.246Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNumSLoByxxZH3h2V4",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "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"
+              },
+              {
+                "type": "text",
+                "text": "{\"label\": \"ATTENTION\", \"reason\": \"The client has not checked in for 7 days, and the bereavement gave no return time, so the coach's unanswered question about the funeral should be followed up today.\", \"quote\": \"Lost my gran on the weekend. She raised me\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1315,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 820,
+              "output_tokens_details": {
+                "thinking_tokens": 730
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-036",
+      "label": "ATTENTION",
+      "reason": "It has been 5 days since Deon's last check-in, which meets the threshold for contact, and he recently told the coach he is separating and his flat feels very quiet.",
+      "quote": "Flat is very quiet",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:04.848Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNwpiJyNiALDccxduM",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQSrAkKEAgkGAI4AUIIdGhpbmtpbmcSDL/fGxHGe6B85m+5JRoMqni26olJO9Uupp7fIjAmZ34C8bAcrstNHnkc2SJghPccIv7ydI27gjo5Ib+Kq4JlaCEqN8ER+zfMfUiHud8qyQjMknhCyp9Tohvf+LauDYIXUg9cELh9tb4ZV4J41WArQVtx0ty2PQnR9tw5jFJwQWjrjpJoX7gPoXeVM+pKWAvC+rcYZGiVtbPP8c/qhgxkWUl5mzd8PqmlF2M7grSWsRMG3OPSB/LMJHd2Of+d5AYUceDRRp1gQSCHZ6ZvRd3+hayVsx+ChmDazWfwJg1MztLpXoHvIbcG95Pssd0PwuM+G+OQaYH23f0+CyZQNMeUXUXzhwhP7VASR5V4O33McWQrR65R5WjCiGC/oimXmF7uylM0oX+xFzYAUPckyUGS12X9Oi2jyge0WORLI43gwDwlzAwEDNGrdq3vDdTynWZh+xRm+awYZz9b1t6FRvnf5JLGm2ZGHDQd/uZQrcbXAEon7+Q5xN9MHO7FsG2zFGV48Nt1QJQyTCLLiI28SlkIWlSiK2gd3uykELh9RjLJJop5q9Kg/Rlh3ysbKav25p0rbpfFAK8jhjLJx0uQ5zgKxyejguoRgSoA5EAVR0D/AGd5/Rrfud/YJubTvR0DHUUr6fq3p7/lbfR7dJIB3RHJevs8QORa+lTKzQJLYX33lNM0F1mVM3YA3EnN9BUKFYYn01qKjG6Lp129Hp9Z7zmmy4LeEqDlULP/+5NRXB0IRVE/zzGHzp8mYyQhh9CSP1ksuOQtPOIIIGjYHNxBuud1Cai+8dctf93YP9WENX0k275HZXyTVQC+rVZegzrKsK+FRfHxALtefL0L8DWEKE8yICFiGlm6pHR2QEUz0KFsX9ry/gyTEOEVXVpYuQFcDvLJos+3HjAuSjCT9eD8dJ/ynjf1TGp9lmwHYAXbZALuPnNEkxoqv0ghF+8c9Og2Hh1jKNYurhESBxFYwcuYK6vCdUsxrmBeiODdeOZvLmOzIDV7r46/dme36bRlU39kaS+t4WYHH17/Ui8ImA2DnjtAAeaQ3DFaEjpk+usc0k7hK5WJzsU2j+stIsuAkZ1ylrX8hnq7epAcgqOPG4PjidnvYTx9vQA1bkhHnrwMxXKRy4aG7c3u8ys1cK04kYaUjy5Yg+7i91TGvlLeeQUT/189rxUdUB5/cp8qYt06XXl1qjS+/pJeovrgmMu3hN4ykapwSPh1h0v/EG/DXx4po6p0jfbX9MVdtUwKGFtBzojz3UQbEj5ua7BYuKefbvzJ//4ynUN5eBLX8YHt/l8jgjLGmnEeMtLShIgAxQaC/IHKSK8zhyZXzcfUTrTVtX82GnUYiQnW4ROYFDDVL++IrCImBj36sI5NzJJnuP+akmNYSOx9b+DX+AkLDcnnKd/+Qeh+lXyWBTv7Xq/llsmw2+qrn7ifbCdmtA3Jicg6Utf6Zde+RccxoUjPfQb6UT3rXklWA+AXZ1YC213RiOaU87l2Uw5VZ6H4QWOBFyMYa8uiBaZXRfR8mEptDZzrGZhbUgRYvTDnXTSqDval4yIDB6MsDWrerdooFks6lxgB"
+              },
+              {
+                "type": "text",
+                "text": "{\"label\": \"ATTENTION\", \"reason\": \"It has been 5 days since Deon's last check-in, which meets the threshold for contact, and he recently told the coach he is separating and his flat feels very quiet.\", \"quote\": \"Flat is very quiet\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1362,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 298,
+              "output_tokens_details": {
+                "thinking_tokens": 212
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-037",
+      "label": "FINE",
+      "reason": "No rule is triggered: last check-in was 3 days ago, no symptoms or task is due today, and no time-sensitive question was asked. Her replies are getting shorter and her activity is dropping, which is worth raising at the next normal check-in.",
+      "quote": "ok",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:06.245Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wNzxyeRACJT76Z2qZq",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQStgoKEAgkGAI4AUIIdGhpbmtpbmcSDOpdP2Z3dw/bqWqH4RoMm69yZMql2roFX/NRIjBF3kf9YLfVAI4Z976pPmTVINBscFeOdEF7+LBP2PI31Nvc3AFBuwlV/Vj9KE3PyWIq0wkkz+vTJmXMcrm8FQkjgpEmUPPf8NVDVA5mUGuP2Viu9j1Evzjsf/wB1R7Iok+NOxNyAmeNsMCybfq4kZPhB8lK6dvnddbcYFItzEeMAUiSxEmaCNUHxZW72fYUzODEwUx0IUAkx2lhekOlwzICjp7WzXQ+AQo+jChFOngf2GWRPh6fOvyin+rxMuQNOIjDzX6f688dWL0NZDX/WAI4IQXJPHj6bC0a6SFPyUEP4FrcpJtRYd8ziXEMFnPMBlxSz4oGZ90EbeWkpkoAGbR/tIWj63vbk0Y4oSYo65rHIirqwkAU5X3x+eEjG7O1SKmV3rOaxApg7601pLTtW7KfVSSNS1uxjlU3YRp8Wy5/upPgwwCa+3ipnIk58AFRJP1ZtquLuteTN/dJfbDoOU418cmf6pK6W5YlBvUV13m1NWO0Vk4c7ZAk8J6kS79uf563QQ2z+2hVnsmsMeltGzy56bTfA8X16YRmG/ywS2bGJ8wzTL8RIiN+1qUzrHANDl7BfCUKcOoKcOgZ8aG3FQtyhMWAg0SF8SQ21kbJJuVer8Q335qSdNibkmY9TyXSSr88K9cWQKoneIt+a0oOKbJVzSwIv6gw6K7ZUYgL44ICIm4nalEJMKtw2NqXg+1Q1WDvsPcsGRlni8RSUwtc8MRJ5BG/Z687GTHyLpL3EfQdj1qu0qMaUlYRsM6ETrQlXAwawfV19qwe/aXKnB+Rx/XRKZBnCSDc5N0PJqflVKZDtS/kfH/4vNde9RPUo+KEUjgQLXUeWol+71RDUQ5WhQ9Gt4BuLQrx9cGwX3sNv0DMs/XppOQ1FNPrRFbcS6AO6V9MIegKOgVwu66ok4xACxUvqVKc1JnrnO3TsQ8NMtMavGto5SDIR3clu7mK9POpUHxpgkuM9wqKKu/3+jT2wcmr+3Sh9mfcJrkL+RSg6n7glmeKY0kFlF8SV2hYWdZ8BpmMWnNqEToyMbOfrpey8DpUYRcCQuI3liNg0/8NKjmfVZzinGki9JpKxQS45x5sKwp5DDP9WOIgx6hGT2AL68XjbRlrY2x61Og2Y1MtXDlOGxCp13RO3pnG2q8aZp3/RLBGdiGBjO7nQMs9oMTkDTHy9/jw0yX7t/u9ZcuYsNa0zr1attaZsM5WDQA9Eawuv4JmEt+ULjIm7XOfXfXNyvddSpQ59GqSpwUAHuiqu2XLta02Oe6lGHEbjAAqlB5It5OgnYGkTBmBag4b1Fn2SJAGsn5hPdCIxtYzVOB6IIdtesk/RBSBL0WIgS0+TgjQgPqPgaSID63tFIr27jqtLJBqyg6tlMF0cIhpIX4IkcnRwOmGWo1+O5NY09+3vgVwyJDOTW7UazEc2uLnUqCynnsGlLCSgr3e1OSDqmgaydVdgCIWS7pMAa/YgfU0s6h2am3g+ElxL61f6NFQjoG3S61x3ArbLmmWFH5D26obIQY4ntNrrBtJdasHM4u+F9IHHybUUWUfDq0qDTHjxWBV6cE7VAZLfO1n8oloX6SUp9p9jdH5JZTQ/QkW7ciZ9c9mnlztLscCbTIZgG6zh867jJHHrmiKYgsZ6rQuAIg1caluhfwpoa4LwJ1noHTSbScE0zcnfYUBd8HSQ6lkEcWGFU71ahQZ5+7wX875Eb62hN7eTwcQRO5+jhgB"
+              },
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"No rule is triggered: last check-in was 3 days ago, no symptoms or task is due today, and no time-sensitive question was asked. Her replies are getting shorter and her activity is dropping, which is worth raising at the next normal check-in.\", \"quote\": \"ok\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1377,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 367,
+              "output_tokens_details": {
+                "thinking_tokens": 263
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-038",
+      "label": "FINE",
+      "reason": "Client checked in 2 days ago, is engaged and progressing with walks, and no symptom, medicine problem, agreed task due today, or time-sensitive date appears in the chat.",
+      "quote": "He wants to go every day now haha. We did 25",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:06.297Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wP5Nt7eFwJ8rb6jMUX",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"Client checked in 2 days ago, is engaged and progressing with walks, and no symptom, medicine problem, agreed task due today, or time-sensitive date appears in the chat.\", \"quote\": \"He wants to go every day now haha. We did 25\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1337,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 97,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-044",
+      "label": "FINE",
+      "reason": "Client checked in 2 days ago, is upbeat about progress, and no task is due today, no serious symptom or medicine issue is mentioned, and nothing needs the coach today.",
+      "quote": "Jeans from 2015 😂",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:07.572Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wPBF7AcSm8TTFMpK9w",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"Client checked in 2 days ago, is upbeat about progress, and no task is due today, no serious symptom or medicine issue is mentioned, and nothing needs the coach today.\", \"quote\": \"Jeans from 2015 😂\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1331,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 92,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-048",
+      "label": "FINE",
+      "reason": "Client reports improved sleep and calmer work, with only a mild sore back from the couch; 2 days since last check-in is within the usual pattern and no task, date, or serious symptom needs the coach today.",
+      "quote": "Back is a bit sore from the couch but sleeping like a baby",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:07.932Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wPBdv99NPixsXaRyYR",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"Client reports improved sleep and calmer work, with only a mild sore back from the couch; 2 days since last check-in is within the usual pattern and no task, date, or serious symptom needs the coach today.\", \"quote\": \"Back is a bit sore from the couch but sleeping like a baby\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1364,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 109,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-049",
+      "label": "FINE",
+      "reason": "Client is asking routine nutrition questions, checked in one day ago, has no symptoms, no agreed task due today, and no time-sensitive date mentioned.",
+      "quote": "Ok thanks. And basmati?",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:08.613Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wPFdXjZPPVmKtMopuy",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"Client is asking routine nutrition questions, checked in one day ago, has no symptoms, no agreed task due today, and no time-sensitive date mentioned.\", \"quote\": \"Ok thanks. And basmati?\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1285,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 87,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-052",
+      "label": "FINE",
+      "reason": "Check-in was 2 days ago, under the 5-day threshold, and the client's questions are routine diet and caffeine queries with no symptom, medicine problem, dated task, or urgent need.",
+      "quote": "What about coffee, how many is too many? Im on 6",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:08.487Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wPGsSYhLEjCp2rAJaA",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"Check-in was 2 days ago, under the 5-day threshold, and the client's questions are routine diet and caffeine queries with no symptom, medicine problem, dated task, or urgent need.\", \"quote\": \"What about coffee, how many is too many? Im on 6\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1394,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 103,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-056",
+      "label": "FINE",
+      "reason": "The client has flu but the fever is gone and they are recovering, with no serious symptom or agreed task due today and last check-in was 1 day ago.",
+      "quote": "Nose still blocked but fever is gone. Maybe a walk tomorrow",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:09.314Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wPJiKUzz9NsRM8LYmJ",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"label\": \"FINE\", \"reason\": \"The client has flu but the fever is gone and they are recovering, with no serious symptom or agreed task due today and last check-in was 1 day ago.\", \"quote\": \"Nose still blocked but fever is gone. Maybe a walk tomorrow\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1323,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 96,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-060",
+      "label": "ATTENTION",
+      "reason": "The headache has returned after it had improved, it is behind the eyes, she needed two painkillers, and the coach has not replied to this message.",
+      "quote": "Headache is back, behind the eyes. Took 2 painkillers and went to work",
+      "attempts": [
+        {
+          "at": "2026-12-18T09:16:12.213Z",
+          "model": "claude-haiku-5-5",
+          "problem": null,
+          "raw": {
+            "model": "claude-haiku-5-5",
+            "id": "msg_011Ci8wPLnqNNKn71bJdNr9d",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQSzBAKEAgkGAI4AUIIdGhpbmtpbmcSDHs+4gcd3o7zgQhHYRoMPZRZU0pLdDAwFyJZIjCyQOX+/c2y/7kjTdAN3Co24mS95TySaHHMgDVUBWPupzXDkLfM9rc524glmWishgAq6Q+Z68bxJ875n9EMdaTQqrKNSlJvSdOEF8zjxAXAc+oe7Mwz0aIrp5ZWMuIlSrNPE1ok/X+J+m96Vf6w4/cHgrRU/Tp6fK/+X3x6PQQVhdNPrfQmlI3/aUR8y23Q5sPA2SdgdoHo/Ufv6eyhDq55OgRPwNZ4L7ZnmFDFZnmLYa+7nCPCRSuKFMuSE0S7iIXwC8CwttoSLYqdGlo0yNXeqc1OdmCt3GVYnEMIboMwEzxqEjdxvd6zOsMY+8E55/p0h8km5T13nGXoyAYPo05LiivC/kZdQ5jJ3vlXLk0ECm3c5V22RWxVA6Z7o6XAb9DIFILXH7H/n8XqATSn4qQFpTqHEozlW4hooRwCnL5LWK7T0tLML3v6DZ/PqO1QdxgjVUReO/O4+RP16l+5EIKDhyHF/5gBhJW8XDSltJNNrd3F98oE2T0pGNJCu70ltVr5mqE7mO7g8t4WUFiJNoXXQFN/ksZ6ctcCrl2Cbe2lg5E2Lqs6enacIGyr2eJAARwmkvh2ukyz9cQ/n+rfNCU6Vx39Dk9H2f99EInVtHSXrWtnmHcTEsdkV4DDKD/kO5mpA5gT3T0ERx+NBQ/JVld3Hqi7RnOW/9q9TQ69UCU5tn/ijYVFYOWfra724A88/NZlrg8zQq5raVVtvtN6vYBBGRBvQ1j0vHlTwgxNmGO8lXQq5tKqBlxMAdpcszoVyswhB4TVSBXv1v6yYW4MhLyXugRbIOT006hWrpIPgE72HPUc0f2sJsjMINpy2Cyb8DbWlYGHocpO5tYKIvcTaQ5OubSbn1rLReG+9SXtog1Gpn50rzO16HiooP1Iy4TEz9PA48NRFgL9I4rkCYw0V1jVIYOgx7O8Pj40xI/0gOO6txU7osI0cS/hKsWgTG/gJa2Xln6/W2+GYfEm9TjKlPL1nH3HcS7Wo8qEeV+cm7g9Qdw8Z0Y3zFulHujypj7EziCLKvGTRltwhJKAGM7lL/QXwG2PvxZvN932xX+zC41v3vk7/3tGzp8b/bn5FU/89aJSgQhe6iG+e16G7yQ1dJqWwHLGN+zIDYRH9woU1btMF+SPHDAxSBdYnvXgFL9HuSoPKzhZdNAJ4qeRX5WyQ0oUbkhC6NI8yqd2tWkcEzon2UfwtarC/C0REJH70MCAwKsBy9SCuPjufFzRoaLWX3wdCcNYXeowYCbYfWRQXDoGffVNQr9dT01KJ0Ls2aEP8OI1UPeQzHti1LUb6oUPjEm80PWS7ldcUt7TtfC3C/Tbd3HU2wHAeLGgx1AMddYT3Z6OE0ZhL2vaguSfv9FMirgZkJ8bme0pNW0UApju6rj6Lxt6sz/XTYUmjbwJHV4Gjv90nNifznnXZA0UKcRWZMSuQJ3jp1Uts7G+pmksy+N5krhXCvEoMxnyu/VLPwooCrR+7MHl2+AX0/t7322C6MrzQXmvf1CbBv2ek0XeC1/1gPi4gDnMLfD5gGpwCAfvJ14rrMq8WKqKkNIfuvGA7BwJpz8CZrKhQZzcPDLZwoAf0x6CplKK++fifxea6wZgv4Tj+gjpb/cgRZU9KUmrqJpqYNxM42FrnBweDdizsB0T/Zcv94TyvY2UdVBA1l+//L98rYgzBKefvi060FQ5I3uLX4NI0RZ2ZfSUe7+VmVBsQxndky89IIky5ggO3+zBi/JjcnKauMQdxQUvHWIzqkNIxon4wlZSTjB/yKyj3c48pIOv7N1GdOiU6rrUjaEx9MiQRoXBZ5/jy2Wd0rn8AHNIvTL+Rqwp40tdlY+FpjHyXW514J8IK5DQdKCiAwKBssdzBIe87XG1Nvie8Vl324IG89t7fd45i9HRYuudZESQ8ZlspH4xqWkpw3KBhRkh0SpUvn8YIoee3kc9OnIcN+XyinZg+Qm/vkyYWN9h6rGyDbsB8xfW6omAtZSNr1KMPZTwlLMTn3VixZ5fBBh6QoL3muemvZNCGHkrUpaDyjbDs41T6gGCR0IrFkLMywDFqXtMy/AiZR83dymErOmcT6NnT5wqNudJ/94EYww35C0Hag2mYIrciVmyKnJHxX8Zv96MF469coN1KQP1Qi2oNR59REnI9zZcofjNIwYJbZfA8MvD/jGa8G/72+P9WycIIkx/Iosmsf9pscLtIBpumt3tYfuAJ8U89/EWWzG4BFuTjr+rP72+JMsVJ+pHRmn2BUHeE5OC84A9ovtjo3UDYwM9yAwImTrx1HwWR7/IapTiH5kWcKWZXnDiPYwrXS/NkTXhp2fAv4zk8qBYnlU/UkMt1G49EAFVhfF2s3VqwokZgbBn19jEKyRv1bHtmclB9rOzFZ1iP+Q69EYYcE8Mz321jNPWanwBVc2zIBm4KrOSWEglYBlXLMqKKYRTFu5SAjaAEuSsTMpJF8+gboD3SVt2f9F7W6nRYj/rv79DO6aGTv6if3xiVpeQJrMY1/2lFP+FvOB+K/a58rJX0LYgMMRxcnRnXoiTP4RFLlqz7yi2W6TU6JH5jkNMMzpx9q+4dMpGBn7zCesUb5+y2hyj0zJ/TBIuXjRnyknxCrJnHmj4si6yB9RQCRAgsXaUBbktLQKlYOrJFoOBRe4O5Tyn8Ji3l4Od7VlIPV/hCsKfFvk91EBIflLyg8lcK5HgHLbJR4MjQFzlSHR0LCJDOcoKxuxbdQcCqFGTOt05aFypy7K4ED1dF6DlcK57H5Ma0KaAAgec/D4/vS5nfrwu0+YYAQ=="
+              },
+              {
+                "type": "text",
+                "text": "{\"label\":\"ATTENTION\",\"reason\":\"The headache has returned after it had improved, it is behind the eyes, she needed two painkillers, and the coach has not replied to this message.\",\"quote\":\"Headache is back, behind the eyes. Took 2 painkillers and went to work\"}"
+              }
+            ],
+            "container": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "stop_details": null,
+            "usage": {
+              "input_tokens": 1351,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 618,
+              "output_tokens_details": {
+                "thinking_tokens": 525
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "diagnostics": null
+          }
+        }
+      ]
+    }
+  ]
+}
