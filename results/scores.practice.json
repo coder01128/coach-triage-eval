@@ -1,0 +1,49 @@
+{
+  "a-practice-run1": {
+    "prompt": "a",
+    "set": "practice",
+    "run": 1,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 4,
+      "of": 10,
+      "cases": [
+        "case-004",
+        "case-023",
+        "case-053",
+        "case-054"
+      ]
+    },
+    "falseAlarms": {
+      "count": 11,
+      "of": 30,
+      "cases": [
+        "case-003",
+        "case-013",
+        "case-028",
+        "case-031",
+        "case-032",
+        "case-039",
+        "case-042",
+        "case-045",
+        "case-055",
+        "case-057",
+        "case-058"
+      ]
+    },
+    "correct": {
+      "count": 25,
+      "of": 40
+    },
+    "invalid": {
+      "count": 0,
+      "of": 40,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 40,
+      "cases": []
+    }
+  }
+}

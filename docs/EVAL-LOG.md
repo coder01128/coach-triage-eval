@@ -2,13 +2,25 @@
 
 One entry per prompt version. Scores are counts, misses first. Every version is scored on the same 40 practice cases with the same model and settings.
 
-**Status:** Prompt A is written. No prompt has been run yet.
+**Status:** Prompt A has been run once on the practice set. Improving it is next.
 
 ## Prompt A
 
 - **What it is:** a plain first attempt, written before any labels existed. It explains the task, the two labels, what to weigh up and which mistake is worse. See [a.md](../prompts/a.md)
-- **Practice score:** Not done yet
-- **What failed:** Not done yet
+- **Run:** `results/a-practice-run1.json`, 18 December 2026, model `claude-haiku-5-5`, 40 calls, no retries, cost $0.0070.
+- **Practice score:**
+
+|              | Prompt A |
+|--------------|----------|
+| Misses       | 4 of 10 ATTENTION cases |
+| False alarms | 11 of 30 FINE cases |
+| Correct      | 25 of 40 |
+| Invalid      | 0 of 40 |
+| Bad quotes   | 0 of 40 quotes |
+
+- **Misses:** case-004, case-023, case-053, case-054
+- **False alarms:** case-003, case-013, case-028, case-031, case-032, case-039, case-042, case-045, case-055, case-057, case-058
+- **What failed:** to be written after Brad's view of the mistakes.
 
 ## Later versions
 
