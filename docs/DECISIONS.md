@@ -62,3 +62,11 @@ Short records of what was chosen, what was rejected, and what it costs.
 - The import refuses to replace labels that are already imported. Its error messages name case IDs only, never a label.
 - The downloads are called `labels-export.json` and `labels-export-second-pass.json`, so `.gitignore` keeps both out of the repo.
 - `label.html` was tested in a local preview server as well as from `file://`, because the preview pane cannot load a page's neighbouring files from `file://`.
+- The runner asks for the answer in a fixed JSON shape (the API's structured output), so the model cannot reply in any other form. Broken answers can still happen, for example a refusal or a cut-off reply, and are saved as `INVALID`.
+- Settings: effort `medium`, the model's default thinking, and room for 4,000 output tokens. No temperature is sent, because the current API version rejects it. These are saved in every results file, and the runner refuses a run whose model or settings differ from earlier runs.
+- The price in `config.json` was read from the live pricing page on 18 December 2026: $0.10 per million input tokens and $0.50 per million output tokens. The estimate assumes 1,000 output tokens per call and that every call needs its retry, so it errs high.
+- A prompt's hash ignores line endings, so the same text saved on Windows and on another machine counts as unchanged.
+- The runner checks the model with `GET /v1/models/{id}` before every real run. If it is missing, it stops and lists the Haiku models that exist.
+- A broken answer gets one more try. Rate limits and server errors get up to 3 retries with a growing wait. Any other API error stops the run without saving a partial file.
+- Before `--final`, the runner reads only the file names of held-out results, never their contents, and the scorer does not open held-out labels.
+- The client's name can appear inside a chat, because coaches use names. It is never sent as a separate field.

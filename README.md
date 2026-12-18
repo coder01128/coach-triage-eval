@@ -76,4 +76,18 @@ node --test
 
 The labelling page, `label.html`, opens by double-click. Its answers stay in your browser until you download them.
 
-Running a prompt, scoring it and building the results page: not done yet.
+Run a prompt over the practice cases. This needs an Anthropic API key in a file called `.env` (see `.env.example`):
+
+```
+node --env-file=.env scripts/run-eval.mjs --prompt a --set practice
+```
+
+Add `--dry-run` to see the number of calls and the estimated cost without sending anything.
+
+Score every saved run:
+
+```
+node scripts/score.mjs
+```
+
+Building the results page: not done yet.
