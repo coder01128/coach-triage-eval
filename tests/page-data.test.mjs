@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
 
@@ -34,4 +34,21 @@ test('the page data holds no raw API replies', () => {
   const text = readFileSync(new URL('data/page-data.js', root), 'utf8');
   assert.ok(!text.includes('"usage"'));
   assert.ok(!text.includes('"attempts"'));
+});
+
+test('corrected scores on the page match the saved corrected score files', () => {
+  const hasCorrections = existsSync(new URL('data/label-corrections.json', root));
+  if (!hasCorrections) {
+    assert.equal(page.corrected, null);
+    return;
+  }
+  const saved = { ...read('results/scores.practice.corrected.json'), ...read('results/scores.heldout.corrected.json') };
+  assert.equal(page.corrected.runs.length, Object.keys(saved).length);
+  for (const run of page.corrected.runs) {
+    const s = saved[`${run.prompt}-${run.set}-run${run.run}`];
+    assert.ok(s, `no corrected score for ${run.prompt}-${run.set}-run${run.run}`);
+    for (const key of ['misses', 'falseAlarms', 'correct']) {
+      assert.deepEqual([run.score[key].count, run.score[key].of], [s[key].count, s[key].of], `${key} for ${run.prompt}-${run.set}-run${run.run}`);
+    }
+  }
 });

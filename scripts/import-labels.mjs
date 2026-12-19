@@ -2,9 +2,11 @@
 //
 // First pass:  writes data/labels.practice.json and data/labels.heldout.json.
 // Second pass: writes data/labels.second-pass.json and says how many match the first pass.
+// Guide audit: writes data/labels.audit.json and lists every case where the audit answer
+//              differs from the first pass, for me to decide on. It changes no label.
 //
-// It never prints a label, a note or the file's contents, because the first-pass
-// file holds the held-out labels, which stay closed until the final score.
+// It never prints a label, a note or the file's contents for the first or second pass.
+// The guide audit runs after the final score, so it may show both labels for a case.
 //
 // Usage:
 //   node scripts/import-labels.mjs                        looks in your Downloads folder
@@ -26,12 +28,12 @@ export function splitLabels(file, cases, split) {
   if (!file || file.format !== 'coach-triage-eval-labels' || file.version !== 1) {
     throw new Error('This is not a labels file from label.html.');
   }
-  if (!['first', 'second'].includes(file.mode)) throw new Error('The file does not say which pass it is from.');
+  if (!['first', 'second', 'audit'].includes(file.mode)) throw new Error('The file does not say which pass it is from.');
   if (!file.labels || typeof file.labels !== 'object') throw new Error('The file has no labels.');
 
-  const expected = file.mode === 'first'
-    ? cases.map((c) => c.id)
-    : buildLabelData(cases, split).secondPass;
+  const expected = file.mode === 'second'
+    ? buildLabelData(cases, split).secondPass
+    : cases.map((c) => c.id);
   const given = Object.keys(file.labels);
   const problems = [];
 
@@ -48,9 +50,16 @@ export function splitLabels(file, cases, split) {
     return [id, { label, unsure: Boolean(unsure), note: String(note) }];
   }));
 
-  return file.mode === 'first'
-    ? { mode: 'first', practice: pick(split.practice), heldout: pick(split.heldout) }
-    : { mode: 'second', secondPass: pick(expected) };
+  if (file.mode === 'first') return { mode: 'first', practice: pick(split.practice), heldout: pick(split.heldout) };
+  if (file.mode === 'audit') return { mode: 'audit', audit: pick(expected) };
+  return { mode: 'second', secondPass: pick(expected) };
+}
+
+// Lists the cases where the guide audit differs from the first pass, sorted by case ID.
+export function auditDifferences(audit, first) {
+  return Object.keys(audit).sort()
+    .filter((id) => first[id]?.label !== audit[id].label)
+    .map((id) => ({ caseId: id, first: first[id]?.label ?? null, audit: audit[id].label, note: audit[id].note }));
 }
 
 export function countMatches(secondPass, practice) {
@@ -102,6 +111,20 @@ function main() {
     writeNew(targets[0], result.practice);
     writeNew(targets[1], result.heldout);
     console.log(`Imported ${Object.keys(result.practice).length} practice labels and ${Object.keys(result.heldout).length} held-out labels.`);
+  } else if (result.mode === 'audit') {
+    const first = { ...read('labels.practice.json'), ...read('labels.heldout.json') };
+    writeNew(join(dataDir, 'labels.audit.json'), result.audit);
+    const differences = auditDifferences(result.audit, first);
+    const total = Object.keys(result.audit).length;
+    console.log(`Imported ${total} guide-audit labels. ${total - differences.length} of ${total} match the first pass.`);
+    if (differences.length > 0) {
+      console.log('\nCases where the audit differs (no label has been changed):');
+      for (const d of differences) {
+        const set = split.practice.includes(d.caseId) ? 'practice' : 'held-out';
+        console.log(`  ${d.caseId} (${set}): first ${d.first}, audit ${d.audit}${d.note ? ` | note: ${d.note}` : ''}`);
+      }
+      console.log('\nFor each one, decide which label stands and why. Only decided changes go into data/label-corrections.json.');
+    }
   } else {
     const practicePath = join(dataDir, 'labels.practice.json');
     if (!existsSync(practicePath)) throw new Error('Import the first pass before the second pass.');

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { buildLabelData, readLabelDataFile, SECOND_PASS_SIZE } from '../scripts/build-label-data.mjs';
-import { countMatches, splitLabels } from '../scripts/import-labels.mjs';
+import { auditDifferences, countMatches, splitLabels } from '../scripts/import-labels.mjs';
 
 const read = (file) => readFileSync(new URL(`../data/${file}`, import.meta.url), 'utf8');
 const cases = JSON.parse(read('cases.json'));
@@ -85,4 +85,24 @@ test('matches between the passes are counted', () => {
   const practice = { 'case-001': { label: 'FINE' }, 'case-002': { label: 'ATTENTION' } };
   const second = { 'case-001': { label: 'FINE' }, 'case-002': { label: 'FINE' } };
   assert.deepEqual(countMatches(second, practice), { matched: 1, total: 2 });
+});
+
+test('a guide audit must cover all 60 cases', () => {
+  const result = splitLabels(fake(allIds, 'audit'), cases, split);
+  assert.equal(result.mode, 'audit');
+  assert.equal(Object.keys(result.audit).length, 60);
+  assert.throws(() => splitLabels(fake(allIds.slice(1), 'audit'), cases, split), /case-001/);
+});
+
+test('audit differences list only changed cases', () => {
+  const first = { 'case-001': { label: 'FINE' }, 'case-002': { label: 'ATTENTION' }, 'case-003': { label: 'FINE' } };
+  const audit = {
+    'case-003': { label: 'ATTENTION', note: 'Q3' },
+    'case-001': { label: 'FINE', note: '' },
+    'case-002': { label: 'FINE', note: '' },
+  };
+  assert.deepEqual(auditDifferences(audit, first), [
+    { caseId: 'case-002', first: 'ATTENTION', audit: 'FINE', note: '' },
+    { caseId: 'case-003', first: 'FINE', audit: 'ATTENTION', note: 'Q3' },
+  ]);
 });

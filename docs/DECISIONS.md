@@ -58,6 +58,13 @@ Short records of what was chosen, what was rejected, and what it costs.
 - **Why:** Prompt E had the fewest mistakes on the practice set. Scoring it on cases it never saw shows whether those gains hold or were fitted to the practice cases. This was decided and committed before any held-out run.
 - **Trade-off:** none for the result. The final prompt was fixed by my rule before any held-out run, and the held-out scores cannot change it.
 
+## 9. A guide audit of all 60 labels, blind
+
+- **Choice:** on 19 December 2026 I relabel all 60 cases again on the labelling page, with my written guide beside each case and my earlier answers hidden. Where the audit differs from the first labels, I decide which label stands and write down why. Only decided changes go into `data/label-corrections.json`.
+- **Rejected:** relabelling only the cases the prompts got "wrong".
+- **Why:** reviewing results showed cases labelled FINE that my own guide's symptom rule (Q3) marks ATTENTION. Fixing only the cases a prompt disagreed with would bend the labels towards the prompts. Relabelling every case blind, against the guide, does not.
+- **Trade-off:** the audit happens after the held-out score, so held-out changes are after the fact. The first labels and the original scores stay the headline; corrected scores are shown beside them and marked as such. Claude builds the tools but never labels or picks a label.
+
 ## Small details
 
 - A check-in is any message from the client. So "days since last check-in" is always the age of the client's last message, and `validate-cases.mjs` checks this.

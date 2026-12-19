@@ -4,12 +4,15 @@
 //   node scripts/score.mjs                 scores every practice run
 //   node scripts/score.mjs --mistakes      also prints each miss and false alarm with its thread
 //   node scripts/score.mjs --final         also scores held-out runs (Ticket 06 onwards only)
+//   node scripts/score.mjs --corrected     scores against the labels after data/label-corrections.json
 //
 // Saves results/scores.practice.json, and results/scores.heldout.json with --final.
+// With --corrected the files are scores.<set>.corrected.json, and the original files are left alone.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { applyCorrections, checkCorrections } from './lib/corrections.mjs';
 
 const LABELS = ['ATTENTION', 'FINE'];
 export const INVALID = 'INVALID';
@@ -74,17 +77,29 @@ export function formatScore(name, s) {
 }
 
 function main() {
-  const { values } = parseArgs({ options: { final: { type: 'boolean', default: false }, mistakes: { type: 'boolean', default: false } } });
+  const { values } = parseArgs({ options: {
+    final: { type: 'boolean', default: false },
+    mistakes: { type: 'boolean', default: false },
+    corrected: { type: 'boolean', default: false },
+  } });
   const root = new URL('../', import.meta.url);
   const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
   const cases = read('data/cases.json');
   const sets = values.final ? ['practice', 'heldout'] : ['practice'];
   const resultsDir = new URL('results/', root);
   const files = existsSync(resultsDir) ? readdirSync(resultsDir) : [];
+  let corrections = null;
+  if (values.corrected) {
+    if (!existsSync(new URL('data/label-corrections.json', root))) throw new Error('No data/label-corrections.json, so there is nothing to correct.');
+    corrections = read('data/label-corrections.json');
+    checkCorrections(corrections, cases.map((c) => c.id));
+  }
+  const suffix = corrections ? '.corrected' : '';
 
   for (const set of sets) {
     // Held-out labels and results are only opened with --final.
-    const labels = read(`data/labels.${set}.json`);
+    const firstLabels = read(`data/labels.${set}.json`);
+    const labels = corrections ? applyCorrections(firstLabels, corrections) : firstLabels;
     const runs = files.filter((f) => new RegExp(`^[a-z]+-${set}-run\\d+\\.json$`).test(f)).sort();
     if (runs.length === 0) {
       console.log(`No ${set} runs to score.`);
@@ -98,8 +113,8 @@ function main() {
       console.log(`${formatScore(file, score)}\n`);
       if (values.mistakes) printMistakes(run, labels, cases, score);
     }
-    writeFileSync(new URL(`scores.${set}.json`, resultsDir), `${JSON.stringify(saved, null, 2)}\n`);
-    console.log(`Saved results/scores.${set}.json`);
+    writeFileSync(new URL(`scores.${set}${suffix}.json`, resultsDir), `${JSON.stringify(saved, null, 2)}\n`);
+    console.log(`Saved results/scores.${set}${suffix}.json`);
   }
 }
 

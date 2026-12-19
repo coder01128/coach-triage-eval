@@ -5,8 +5,9 @@
 // Run it only after the final score (Ticket 06): it reads the held-out labels.
 //   node scripts/build-page-data.mjs
 
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { applyCorrections, checkCorrections } from './lib/corrections.mjs';
 import { scoreRun } from './score.mjs';
 
 const SITUATION_NAMES = {
@@ -22,7 +23,7 @@ const SITUATION_NAMES = {
   'symptom-or-medicine': 'Symptom or medicine',
 };
 
-export function buildPageData({ cases, split, labels, runs, versions }) {
+export function buildPageData({ cases, split, labels, runs, versions, corrections = null }) {
   const setOf = (id) => (split.practice.includes(id) ? 'practice' : 'heldout');
   const caseById = new Map(cases.map((c) => [c.id, c]));
 
@@ -58,7 +59,28 @@ export function buildPageData({ cases, split, labels, runs, versions }) {
     };
   });
 
+  // After the guide audit: the same runs scored against the corrected labels.
+  // The first labels and the original scores stay as they are, and stay the headline.
+  let corrected = null;
+  if (corrections && Object.keys(corrections).length > 0) {
+    checkCorrections(corrections, cases.map((c) => c.id));
+    const fixed = { practice: applyCorrections(labels.practice, corrections), heldout: applyCorrections(labels.heldout, corrections) };
+    corrected = {
+      corrections: Object.entries(corrections).sort(([a], [b]) => a.localeCompare(b))
+        .map(([caseId, c]) => ({ caseId, set: setOf(caseId), from: c.from, to: c.to, reason: c.reason, decided: c.decided })),
+      runs: scoredRuns.map((r) => ({
+        prompt: r.prompt, set: r.set, run: r.run,
+        score: scoreRun(r.answers, fixed[r.set], cases.filter((c) => setOf(c.id) === r.set)),
+      })),
+      counts: {
+        practiceAttention: Object.values(fixed.practice).filter((l) => l.label === 'ATTENTION').length,
+        heldoutAttention: Object.values(fixed.heldout).filter((l) => l.label === 'ATTENTION').length,
+      },
+    };
+  }
+
   return {
+    corrected,
     model: scoredRuns[0].model,
     final: versions.final,
     comparison: versions.comparison,
@@ -85,6 +107,7 @@ function main() {
     labels: { practice: read('data/labels.practice.json'), heldout: read('data/labels.heldout.json') },
     runs: files.map((f) => read(`results/${f}`)),
     versions: read('data/versions.json'),
+    corrections: existsSync(new URL('data/label-corrections.json', root)) ? read('data/label-corrections.json') : null,
   });
   // Escape "<" so no text in the data can close the script tag.
   const json = JSON.stringify(data).replace(/</g, '\\u003c');

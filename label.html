@@ -70,6 +70,13 @@
   label.tick { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
   label.tick input { width: 18px; height: 18px; cursor: pointer; }
   textarea { font: inherit; width: 100%; min-height: 60px; padding: 8px; border: 1px solid #6b7280; border-radius: 6px; color: var(--text); }
+  .guide { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; margin: 0 0 16px; }
+  .guide summary { cursor: pointer; font-weight: 700; }
+  .guide summary:hover { text-decoration: underline; }
+  .guide summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .guide dl { margin: 8px 0 0; }
+  .guide dt { font-weight: 700; margin-top: 8px; }
+  .guide dd { margin: 0; }
   kbd { font: 13px ui-monospace, Consolas, monospace; border: 1px solid #6b7280; border-radius: 4px; padding: 0 4px; }
 </style>
 </head>
@@ -80,6 +87,7 @@
     <div class="bar">
       <button type="button" id="mode-first">First pass</button>
       <button type="button" id="mode-second">Second pass</button>
+      <button type="button" id="mode-audit">Guide audit</button>
       <span class="grow"></span>
       <button type="button" id="restart">Start again</button>
       <button type="button" class="primary" id="download">Download labels</button>
@@ -91,6 +99,24 @@
 <main class="wrap">
   <div id="notice" class="notice" role="alert" hidden></div>
   <p id="mode-help" class="help"></p>
+
+  <details class="guide" id="guide" open hidden>
+    <summary>My labelling guide (written 18 December 2026)</summary>
+    <dl>
+      <dt>1. What makes a client need attention today?</dt>
+      <dd>ATTENTION: There was a task that needed to be performed by an agreed timeline, expiring today or the client checks in with a time-sensitive inquiry mentioning a specific date.</dd>
+      <dt>2. How many quiet days matter?</dt>
+      <dd>5 days or more since no contact from the client, regardless of how often they check in.</dd>
+      <dt>3. Does a symptom or medicine mention always need a person?</dt>
+      <dd>ATTENTION</dd>
+      <dt>4. A client who gave a reason for going quiet?</dt>
+      <dd>FINE</dd>
+      <dt>5. A coin toss?</dt>
+      <dd>Attention, it's better to be sure than to guess.</dd>
+      <dt>When answers disagree</dt>
+      <dd>Q3 wins over Q4 and Q2, and Q4 wins over Q2.</dd>
+    </dl>
+  </details>
 
   <section id="case" aria-labelledby="case-title">
     <h2 id="case-title"></h2>
@@ -146,6 +172,12 @@
       file: 'labels-export-second-pass.json',
       name: 'Second pass',
       help: 'Label these cases again, without looking at your first answers. Do this at least a day after the first pass.'
+    },
+    audit: {
+      key: 'coach-triage-eval:labels:audit:v1',
+      file: 'labels-export-audit.json',
+      name: 'Guide audit',
+      help: 'Label all 60 cases again, applying your written guide below to each one. Your earlier answers are not shown. In the note, say which guide question decided it.'
     }
   };
   var MODE_KEY = 'coach-triage-eval:labels:mode:v1';
@@ -160,7 +192,8 @@
   var byId = {};
   data.cases.forEach(function (c) { byId[c.id] = c; });
 
-  var mode = readStored(MODE_KEY) === 'second' ? 'second' : 'first';
+  var storedMode = readStored(MODE_KEY);
+  var mode = MODES[storedMode] ? storedMode : 'first';
   var state = loadState();
 
   // ---------- storage ----------
@@ -246,6 +279,8 @@
 
     $('mode-first').setAttribute('aria-pressed', String(mode === 'first'));
     $('mode-second').setAttribute('aria-pressed', String(mode === 'second'));
+    $('mode-audit').setAttribute('aria-pressed', String(mode === 'audit'));
+    $('guide').hidden = mode !== 'audit';
     $('mode-help').textContent = MODES[mode].help;
     $('progress').textContent = MODES[mode].name + ': ' + done + ' of ' + total + ' labelled.';
     $('first-open').disabled = $('end-open').disabled = firstOpenIndex() === -1;
@@ -390,6 +425,7 @@
   $('end-download').addEventListener('click', download);
   $('mode-first').addEventListener('click', function () { switchMode('first'); });
   $('mode-second').addEventListener('click', function () { switchMode('second'); });
+  $('mode-audit').addEventListener('click', function () { switchMode('audit'); });
   $('unsure').addEventListener('change', saveExtras);
   $('note').addEventListener('input', saveExtras);
 

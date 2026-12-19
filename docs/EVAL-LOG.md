@@ -149,7 +149,7 @@ On 19 December 2026, a day after the first labelling, I labelled 15 practice cas
 
 ## Label corrections
 
-None. If a practice label turns out to be wrong, the case, the old label, the new label and the reason go here, and every version is scored again.
+None yet. A guide audit of all 60 labels is under way (see decision 9 in [DECISIONS.md](DECISIONS.md)). Each label I decide to change will be listed here with the old label, the new label and the reason, and every run will be scored again against the corrected labels. The original scores above stay as they are.
 
 ## Held-out score
 
