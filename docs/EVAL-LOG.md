@@ -139,6 +139,14 @@ Each new version copies this template:
 - Keep or drop:
 ```
 
+## Second pass
+
+On 19 December 2026, a day after the first labelling, I labelled 15 practice cases again on the labelling page, without seeing my first answers. The cases were picked at random from a fixed seed before any prompt was run.
+
+- **Result:** 12 of 15 matched my first labels.
+- **What it means:** I judged 3 of 15 cases differently a day apart, so the labels carry some noise of their own. Small differences between prompt scores should be read with that in mind.
+- The scores use the first labels. None were changed. The second-pass labels are in `data/labels.second-pass.json`.
+
 ## Label corrections
 
 None. If a practice label turns out to be wrong, the case, the old label, the new label and the reason go here, and every version is scored again.

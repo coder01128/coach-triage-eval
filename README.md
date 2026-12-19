@@ -2,7 +2,7 @@
 
 How do you know whether an AI prompt is good enough, and whether a change made it better? This project answers that for one small task, with every case and every answer open to inspection.
 
-**Status:** finished, apart from my second labelling pass (see Limits). **Results page:** [coach-triage-eval.vercel.app](https://coach-triage-eval.vercel.app/). The same page is [index.html](index.html) in this repo, which also opens by double-click.
+**Status:** finished. **Results page:** [coach-triage-eval.vercel.app](https://coach-triage-eval.vercel.app/). The same page is [index.html](index.html) in this repo, which also opens by double-click.
 
 ## What it measures
 
@@ -78,7 +78,7 @@ Model: `claude-haiku-5-5`, with the same settings for every run. All 11 runs cos
 - It does not give health advice. It only decides who a person should look at.
 - The sets are small, so results are shown as counts, not percentages.
 - My written rules and my labels do not always agree, as described above.
-- My second labelling pass, relabelling 15 practice cases a day later to measure my own consistency, is still to come. Its result will be added here.
+- My own labels are not perfectly consistent. A day after labelling, I relabelled 15 practice cases without seeing my first answers, and 12 of 15 matched. The scores use my first labels, unchanged.
 
 In a real project, the same method would use anonymised real conversations, labelled by the coaches.
 
