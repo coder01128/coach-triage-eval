@@ -1,0 +1,216 @@
+{
+  "a-practice-run1": {
+    "prompt": "a",
+    "set": "practice",
+    "run": 1,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 5,
+      "of": 12,
+      "cases": [
+        "case-023",
+        "case-047",
+        "case-053",
+        "case-054",
+        "case-059"
+      ]
+    },
+    "falseAlarms": {
+      "count": 10,
+      "of": 28,
+      "cases": [
+        "case-003",
+        "case-013",
+        "case-016",
+        "case-026",
+        "case-028",
+        "case-031",
+        "case-032",
+        "case-039",
+        "case-042",
+        "case-057"
+      ]
+    },
+    "correct": {
+      "count": 25,
+      "of": 40
+    },
+    "invalid": {
+      "count": 0,
+      "of": 40,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 40,
+      "cases": []
+    }
+  },
+  "b-practice-run1": {
+    "prompt": "b",
+    "set": "practice",
+    "run": 1,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 0,
+      "of": 12,
+      "cases": []
+    },
+    "falseAlarms": {
+      "count": 14,
+      "of": 28,
+      "cases": [
+        "case-003",
+        "case-004",
+        "case-013",
+        "case-016",
+        "case-026",
+        "case-028",
+        "case-032",
+        "case-033",
+        "case-039",
+        "case-042",
+        "case-043",
+        "case-046",
+        "case-051",
+        "case-057"
+      ]
+    },
+    "correct": {
+      "count": 26,
+      "of": 40
+    },
+    "invalid": {
+      "count": 0,
+      "of": 40,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 37,
+      "cases": []
+    }
+  },
+  "c-practice-run1": {
+    "prompt": "c",
+    "set": "practice",
+    "run": 1,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 1,
+      "of": 12,
+      "cases": [
+        "case-029"
+      ]
+    },
+    "falseAlarms": {
+      "count": 7,
+      "of": 28,
+      "cases": [
+        "case-004",
+        "case-016",
+        "case-026",
+        "case-028",
+        "case-039",
+        "case-043",
+        "case-057"
+      ]
+    },
+    "correct": {
+      "count": 32,
+      "of": 40
+    },
+    "invalid": {
+      "count": 0,
+      "of": 40,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 39,
+      "cases": []
+    }
+  },
+  "d-practice-run1": {
+    "prompt": "d",
+    "set": "practice",
+    "run": 1,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 4,
+      "of": 12,
+      "cases": [
+        "case-029",
+        "case-047",
+        "case-054",
+        "case-055"
+      ]
+    },
+    "falseAlarms": {
+      "count": 5,
+      "of": 28,
+      "cases": [
+        "case-004",
+        "case-016",
+        "case-026",
+        "case-043",
+        "case-057"
+      ]
+    },
+    "correct": {
+      "count": 31,
+      "of": 40
+    },
+    "invalid": {
+      "count": 0,
+      "of": 40,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 39,
+      "cases": []
+    }
+  },
+  "e-practice-run1": {
+    "prompt": "e",
+    "set": "practice",
+    "run": 1,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 3,
+      "of": 12,
+      "cases": [
+        "case-047",
+        "case-054",
+        "case-055"
+      ]
+    },
+    "falseAlarms": {
+      "count": 6,
+      "of": 28,
+      "cases": [
+        "case-004",
+        "case-016",
+        "case-026",
+        "case-043",
+        "case-051",
+        "case-057"
+      ]
+    },
+    "correct": {
+      "count": 31,
+      "of": 40
+    },
+    "invalid": {
+      "count": 0,
+      "of": 40,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 38,
+      "cases": []
+    }
+  }
+}

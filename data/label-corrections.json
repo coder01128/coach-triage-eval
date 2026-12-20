@@ -1,0 +1,80 @@
+{
+  "case-001": {
+    "from": "ATTENTION",
+    "to": "FINE",
+    "reason": "Guide audit note: Mentioned stiffness - small symptom but not serious",
+    "decided": "2026-12-20"
+  },
+  "case-004": {
+    "from": "ATTENTION",
+    "to": "FINE",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-016": {
+    "from": "ATTENTION",
+    "to": "FINE",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-021": {
+    "from": "ATTENTION",
+    "to": "FINE",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-025": {
+    "from": "ATTENTION",
+    "to": "FINE",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-026": {
+    "from": "ATTENTION",
+    "to": "FINE",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-034": {
+    "from": "ATTENTION",
+    "to": "FINE",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-045": {
+    "from": "FINE",
+    "to": "ATTENTION",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-047": {
+    "from": "FINE",
+    "to": "ATTENTION",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-049": {
+    "from": "ATTENTION",
+    "to": "FINE",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-055": {
+    "from": "FINE",
+    "to": "ATTENTION",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-058": {
+    "from": "FINE",
+    "to": "ATTENTION",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  },
+  "case-059": {
+    "from": "FINE",
+    "to": "ATTENTION",
+    "reason": "Changed in the blind guide audit, 20 Dec 2026",
+    "decided": "2026-12-20"
+  }
+}

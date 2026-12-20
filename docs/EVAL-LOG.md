@@ -149,7 +149,48 @@ On 19 December 2026, a day after the first labelling, I labelled 15 practice cas
 
 ## Label corrections
 
-None yet. A guide audit of all 60 labels is under way (see decision 9 in [DECISIONS.md](DECISIONS.md)). Each label I decide to change will be listed here with the old label, the new label and the reason, and every run will be scored again against the corrected labels. The original scores above stay as they are.
+On 20 December 2026, after the final score, I labelled all 60 cases again on the labelling page ("Guide audit"), with my written guide beside each case and my first labels hidden (decision 9 in [DECISIONS.md](DECISIONS.md)). 47 of 60 matched my first labels. I kept the 13 new labels. They are in `data/label-corrections.json`; the first labels in `data/labels.*.json` are unchanged, and the audit download is in `data/labels.audit.json`.
+
+| Case | Set | Old label | New label | Reason |
+|------|-----|-----------|-----------|--------|
+| case-001 | held-out | ATTENTION | FINE | My note: Mentioned stiffness - small symptom but not serious |
+| case-004 | practice | ATTENTION | FINE | Changed in the blind guide audit, 20 Dec 2026 |
+| case-016 | practice | ATTENTION | FINE | Changed in the blind guide audit, 20 Dec 2026 |
+| case-021 | held-out | ATTENTION | FINE | Changed in the blind guide audit, 20 Dec 2026 |
+| case-025 | held-out | ATTENTION | FINE | Changed in the blind guide audit, 20 Dec 2026 |
+| case-026 | practice | ATTENTION | FINE | Changed in the blind guide audit, 20 Dec 2026 |
+| case-034 | held-out | ATTENTION | FINE | Changed in the blind guide audit, 20 Dec 2026 |
+| case-045 | practice | FINE | ATTENTION | Changed in the blind guide audit, 20 Dec 2026 |
+| case-047 | practice | FINE | ATTENTION | Changed in the blind guide audit, 20 Dec 2026 |
+| case-049 | held-out | ATTENTION | FINE | Changed in the blind guide audit, 20 Dec 2026 |
+| case-055 | practice | FINE | ATTENTION | Changed in the blind guide audit, 20 Dec 2026 |
+| case-058 | practice | FINE | ATTENTION | Changed in the blind guide audit, 20 Dec 2026 |
+| case-059 | practice | FINE | ATTENTION | Changed in the blind guide audit, 20 Dec 2026 |
+
+8 moved from ATTENTION to FINE and 5 from FINE to ATTENTION; 5 are held-out cases. The changes do not lean towards the AI: on 4 of the 13 cases every saved answer agrees with the new label, on 5 every answer agreed with the old label, and on 4 the answers were split.
+
+Every saved run was scored again against the new labels with `node scripts/score.mjs --final --corrected`. No prompt was run again. The original scores above stay the headline.
+
+| Practice set | Misses (first / new) | False alarms (first / new) | Correct (first / new) |
+|--------------|----------------------|----------------------------|-----------------------|
+| Prompt A | 4 of 10 / 5 of 12 | 11 of 30 / 10 of 28 | 25 of 40 / 25 of 40 |
+| Prompt B | 0 of 10 / 0 of 12 | 16 of 30 / 14 of 28 | 24 of 40 / 26 of 40 |
+| Prompt C | 1 of 10 / 1 of 12 | 9 of 30 / 7 of 28 | 30 of 40 / 32 of 40 |
+| Prompt D | 2 of 10 / 4 of 12 | 5 of 30 / 5 of 28 | 33 of 40 / 31 of 40 |
+| Prompt E | 1 of 10 / 3 of 12 | 6 of 30 / 6 of 28 | 33 of 40 / 31 of 40 |
+
+| Held-out run | Misses (first / new) | False alarms (first / new) | Correct (first / new) |
+|--------------|----------------------|----------------------------|-----------------------|
+| Prompt A, run 1 | 2 of 7 / 0 of 2 | 4 of 13 / 7 of 18 | 14 of 20 / 13 of 20 |
+| Prompt A, run 2 | 2 of 7 / 0 of 2 | 4 of 13 / 7 of 18 | 14 of 20 / 13 of 20 |
+| Prompt A, run 3 | 3 of 7 / 1 of 2 | 4 of 13 / 7 of 18 | 13 of 20 / 12 of 20 |
+| Prompt E, run 1 | 2 of 7 / 0 of 2 | 5 of 13 / 8 of 18 | 13 of 20 / 12 of 20 |
+| Prompt E, run 2 | 2 of 7 / 0 of 2 | 4 of 13 / 7 of 18 | 14 of 20 / 13 of 20 |
+| Prompt E, run 3 | 2 of 7 / 0 of 2 | 4 of 13 / 7 of 18 | 14 of 20 / 13 of 20 |
+
+- **The final prompt does not change.** Under the new labels no version has 2 or fewer false alarms on practice, so by the decision rule Prompt A stays.
+- **The held-out miss count says little now.** Only 2 of 20 held-out cases need attention under the new labels, against 7.
+- **The labels are the largest source of doubt.** My two labellings disagree on 13 of 60 cases; no gap between prompt versions on practice is larger than 9 correct answers.
 
 ## Held-out score
 

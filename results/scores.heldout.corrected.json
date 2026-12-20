@@ -1,0 +1,233 @@
+{
+  "a-heldout-run1": {
+    "prompt": "a",
+    "set": "heldout",
+    "run": 1,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 0,
+      "of": 2,
+      "cases": []
+    },
+    "falseAlarms": {
+      "count": 7,
+      "of": 18,
+      "cases": [
+        "case-001",
+        "case-015",
+        "case-018",
+        "case-021",
+        "case-034",
+        "case-037",
+        "case-060"
+      ]
+    },
+    "correct": {
+      "count": 13,
+      "of": 20
+    },
+    "invalid": {
+      "count": 0,
+      "of": 20,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 20,
+      "cases": []
+    }
+  },
+  "a-heldout-run2": {
+    "prompt": "a",
+    "set": "heldout",
+    "run": 2,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 0,
+      "of": 2,
+      "cases": []
+    },
+    "falseAlarms": {
+      "count": 7,
+      "of": 18,
+      "cases": [
+        "case-001",
+        "case-015",
+        "case-018",
+        "case-021",
+        "case-034",
+        "case-037",
+        "case-060"
+      ]
+    },
+    "correct": {
+      "count": 13,
+      "of": 20
+    },
+    "invalid": {
+      "count": 0,
+      "of": 20,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 19,
+      "cases": []
+    }
+  },
+  "a-heldout-run3": {
+    "prompt": "a",
+    "set": "heldout",
+    "run": 3,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 1,
+      "of": 2,
+      "cases": [
+        "case-002"
+      ]
+    },
+    "falseAlarms": {
+      "count": 7,
+      "of": 18,
+      "cases": [
+        "case-001",
+        "case-015",
+        "case-018",
+        "case-021",
+        "case-034",
+        "case-037",
+        "case-060"
+      ]
+    },
+    "correct": {
+      "count": 12,
+      "of": 20
+    },
+    "invalid": {
+      "count": 0,
+      "of": 20,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 20,
+      "cases": []
+    }
+  },
+  "e-heldout-run1": {
+    "prompt": "e",
+    "set": "heldout",
+    "run": 1,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 0,
+      "of": 2,
+      "cases": []
+    },
+    "falseAlarms": {
+      "count": 8,
+      "of": 18,
+      "cases": [
+        "case-001",
+        "case-012",
+        "case-018",
+        "case-021",
+        "case-030",
+        "case-034",
+        "case-037",
+        "case-060"
+      ]
+    },
+    "correct": {
+      "count": 12,
+      "of": 20
+    },
+    "invalid": {
+      "count": 0,
+      "of": 20,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 19,
+      "cases": []
+    }
+  },
+  "e-heldout-run2": {
+    "prompt": "e",
+    "set": "heldout",
+    "run": 2,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 0,
+      "of": 2,
+      "cases": []
+    },
+    "falseAlarms": {
+      "count": 7,
+      "of": 18,
+      "cases": [
+        "case-001",
+        "case-012",
+        "case-018",
+        "case-021",
+        "case-030",
+        "case-034",
+        "case-060"
+      ]
+    },
+    "correct": {
+      "count": 13,
+      "of": 20
+    },
+    "invalid": {
+      "count": 0,
+      "of": 20,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 19,
+      "cases": []
+    }
+  },
+  "e-heldout-run3": {
+    "prompt": "e",
+    "set": "heldout",
+    "run": 3,
+    "model": "claude-haiku-5-5",
+    "misses": {
+      "count": 0,
+      "of": 2,
+      "cases": []
+    },
+    "falseAlarms": {
+      "count": 7,
+      "of": 18,
+      "cases": [
+        "case-001",
+        "case-012",
+        "case-021",
+        "case-030",
+        "case-034",
+        "case-037",
+        "case-060"
+      ]
+    },
+    "correct": {
+      "count": 13,
+      "of": 20
+    },
+    "invalid": {
+      "count": 0,
+      "of": 20,
+      "cases": []
+    },
+    "badQuotes": {
+      "count": 0,
+      "of": 19,
+      "cases": []
+    }
+  }
+}

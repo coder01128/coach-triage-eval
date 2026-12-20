@@ -103,6 +103,16 @@
       <ul class="points" id="findings"></ul>
     </section>
 
+    <section aria-labelledby="h-audit" id="audit" hidden>
+      <h2 id="h-audit">The same runs, scored against my re-labelling</h2>
+      <p id="audit-intro"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Scores against first and new labels"><table id="audit-table"></table></div>
+      <h3>What changes, and what does not</h3>
+      <ul class="points" id="audit-findings"></ul>
+      <h3>The labels that changed</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="Labels that changed"><table id="audit-changes"></table></div>
+    </section>
+
     <section aria-labelledby="h-cases">
       <h2 id="h-cases">Every case and every answer</h2>
       <p>Select a client to read the full chat, each prompt's answer and its reason. On held-out cases, a prompt counts as having made a mistake if any of its three runs did.</p>
@@ -132,7 +142,7 @@
           <li>The score does not predict how such a tool would do in a real coaching business, and the tool is not in use anywhere.</li>
           <li>It gives no health advice. It only decides who the coach should look at.</li>
           <li>The sets are small, so results are counts, not percentages. With 20 held-out cases, one case either way is within the run-to-run wobble shown above.</li>
-          <li>My written rules and my labels do not always agree. My guide says any symptom or medicine mention needs attention, yet I labelled several such cases fine. The labels were not changed to suit any prompt. A real project would settle this with the coaches first.</li>
+          <li id="limit-audit">My written rules and my first labels do not always agree. My guide says any symptom or medicine mention needs attention, yet I labelled several such cases fine. A real project would settle this with the coaches first.</li>
           <li>My own labels are not perfectly consistent. A day after labelling, I relabelled 15 practice cases without seeing my first answers, and 12 of 15 matched. The scores use my first labels, unchanged. With 3 of 15 judged differently a day apart, small score differences between prompts mean even less.</li>
         </ul>
         <p>In a real project, the same method would use anonymised real conversations, labelled by the coaches.</p>
@@ -176,7 +186,7 @@
   var compH = runsOf(D.comparison, 'heldout');
   var finalP = runsOf(D.final, 'practice')[0];
   var compP = runsOf(D.comparison, 'practice')[0];
-  $('lead').textContent = 'An AI reads one client’s recent chat with a health coach and decides whether the coach should contact them today. Five prompt versions were tried on ' + D.counts.practice + ' labelled practice cases. None cleared the bar set in advance, so the first prompt stayed final. On ' + D.counts.heldout + ' cases kept back until the end, it missed ' + finalH.map(function (r) { return r.score.misses.count; }).join(', ') + ' of ' + finalH[0].score.misses.of + ' clients who needed the coach in its three runs.';
+  $('lead').textContent = 'An AI reads one client’s recent chat with a health coach and decides whether the coach should contact them today. Five prompt versions were tried on ' + D.counts.practice + ' labelled practice cases. None cleared the bar set in advance, so the first prompt stayed final. On ' + D.counts.heldout + ' cases kept back until the end, it missed ' + finalH.map(function (r) { return r.score.misses.count; }).join(', ') + ' of ' + finalH[0].score.misses.of + ' clients who needed the coach in its three runs.' + (D.corrected ? ' I later labelled every case again against my own guide; the scores that gives are shown below the headline table.' : '');
 
   var h = '<thead><tr><th scope="col">Run</th><th scope="col" class="num">Misses</th><th scope="col" class="num">False alarms</th><th scope="col" class="num">Correct</th><th scope="col" class="num">Unreadable answers</th></tr></thead><tbody>';
   [[D.final, 'final prompt', finalH], [D.comparison, 'best on practice, shown for comparison', compH]].forEach(function (g) {
@@ -194,6 +204,68 @@
     'So the practice gains were mostly fitted to the practice cases, not learned as a better rule. That is what a held-out set is for: without it, ' + P(D.comparison) + ' would have looked like a clear win.',
     'Giving the model the coach’s rules fixed the missed long silences straight away. The rest of the work was a trade between misses and false alarms, and most false alarms left are clients who mention a possibly serious symptom.'
   ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+
+  // Re-labelling: the same saved answers scored against the audit labels
+  var C = D.corrected;
+  if (C) {
+    var cRuns = function (prompt, set) { return C.runs.filter(function (r) { return r.prompt === prompt && r.set === set; }); };
+    var toAtt = C.corrections.filter(function (x) { return x.to === 'ATTENTION'; }).length;
+    var toFine = C.corrections.length - toAtt;
+    var heldCh = C.corrections.filter(function (x) { return x.set === 'heldout'; }).length;
+    $('audit-intro').textContent = 'Reviewing these results, I found cases my own guide marks one way and my label marked the other. So on 20 December 2026 I labelled all ' + C.agreement.total + ' cases again, with my written guide beside each one and my first labels hidden. ' + C.agreement.matched + ' of ' + C.agreement.total + ' matched. I kept the ' + C.corrections.length + ' new labels: ' + toFine + ' moved from ATTENTION to FINE and ' + toAtt + ' from FINE to ATTENTION, ' + heldCh + ' of them held-out cases. The headline above still uses my first labels. This table scores the same saved answers against the new labels; no prompt was run again.';
+
+    var at = '<thead><tr><th scope="col" rowspan="2">Run</th><th scope="colgroup" colspan="2" class="num">Misses</th><th scope="colgroup" colspan="2" class="num">False alarms</th><th scope="colgroup" colspan="2" class="num">Correct</th></tr>' +
+      '<tr><th scope="col" class="num">First labels</th><th scope="col" class="num">New labels</th><th scope="col" class="num">First labels</th><th scope="col" class="num">New labels</th><th scope="col" class="num">First labels</th><th scope="col" class="num">New labels</th></tr></thead><tbody>';
+    var pair = function (orig, fixed) {
+      return '<td class="num"><strong>' + of(orig.score.misses) + '</strong></td><td class="num"><strong>' + of(fixed.score.misses) + '</strong></td>' +
+        '<td class="num">' + of(orig.score.falseAlarms) + '</td><td class="num">' + of(fixed.score.falseAlarms) + '</td>' +
+        '<td class="num">' + of(orig.score.correct) + '</td><td class="num">' + of(fixed.score.correct) + '</td>';
+    };
+    at += '<tr class="group"><td colspan="7">Held-out set: ' + D.counts.heldout + ' cases. Needing attention: ' + D.counts.heldoutAttention + ' by my first labels, ' + C.counts.heldoutAttention + ' by the new ones</td></tr>';
+    [D.final, D.comparison].forEach(function (p) {
+      runsOf(p, 'heldout').forEach(function (r, i) {
+        at += '<tr><th scope="row">' + P(p) + ', run ' + r.run + '</th>' + pair(r, cRuns(p, 'heldout')[i]) + '</tr>';
+      });
+    });
+    at += '<tr class="group"><td colspan="7">Practice set: ' + D.counts.practice + ' cases. Needing attention: ' + D.counts.practiceAttention + ' by my first labels, ' + C.counts.practiceAttention + ' by the new ones</td></tr>';
+    prompts.forEach(function (p) {
+      at += '<tr><th scope="row">' + P(p) + (p === D.final ? ' <span class="tag">Final</span>' : '') + '</th>' + pair(runsOf(p, 'practice')[0], cRuns(p, 'practice')[0]) + '</tr>';
+    });
+    $('audit-table').innerHTML = '<caption>Every run, scored against my first labels and against the new labels</caption>' + at + '</tbody>';
+
+    // Would the new labels change the final prompt? Same rule as before.
+    var aNew = cRuns(D.final, 'practice')[0].score;
+    var passing = prompts.filter(function (p) {
+      if (p === D.final) return false;
+      var s = cRuns(p, 'practice')[0].score;
+      return s.misses.count <= aNew.misses.count && s.falseAlarms.count <= FA_LIMIT;
+    });
+    var gap = function (list) { return Math.max.apply(null, list) - Math.min.apply(null, list); };
+    var spread = Math.max(
+      gap(prompts.map(function (p) { return runsOf(p, 'practice')[0].score.correct.count; })),
+      gap(prompts.map(function (p) { return cRuns(p, 'practice')[0].score.correct.count; })));
+    var fixedH = cRuns(D.final, 'heldout');
+    $('audit-findings').innerHTML = [
+      passing.length === 0
+        ? 'The final prompt does not change. Under the new labels no version has ' + FA_LIMIT + ' or fewer false alarms on the practice set, so by the rule set before any run, ' + P(D.final) + ' stays.'
+        : 'Under the new labels, ' + passing.map(P).join(' and ') + ' would clear the bar set before any run. The final prompt was fixed under the first labels and is not changed after the fact.',
+      'Only ' + C.counts.heldoutAttention + ' of ' + D.counts.heldout + ' held-out cases need attention under the new labels, against ' + D.counts.heldoutAttention + ' before. The held-out miss count now rests on ' + C.counts.heldoutAttention + ' cases and says very little. ' + P(D.final) + '’s false alarms there go from ' + sum(finalH, 'falseAlarms') + ' to ' + sum(fixedH, 'falseAlarms') + '.',
+      'My two labellings disagree on ' + (C.agreement.total - C.agreement.matched) + ' of ' + C.agreement.total + ' cases. Every gap between prompt versions in correct answers on the practice set, under either set of labels, is ' + spread + ' or fewer. So the labels, not the prompts, are the largest source of doubt in this eval.',
+      'The new labels did not lean towards the AI. On ' + C.lean.towards + ' of the ' + C.corrections.length + ' changed cases every saved answer agrees with the new label, on ' + C.lean.away + ' every answer agreed with the old one, and on ' + C.lean.split + ' the answers were split.'
+    ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+
+    var byId = {};
+    D.cases.forEach(function (c) { byId[c.id] = c; });
+    var ch = '<thead><tr><th scope="col">Client</th><th scope="col">Set</th><th scope="col">First label</th><th scope="col">New label</th><th scope="col">My note in the re-labelling</th></tr></thead><tbody>';
+    C.corrections.forEach(function (x) {
+      var note = /^Guide audit note: /.test(x.reason) ? x.reason.replace(/^Guide audit note: /, '') : '';
+      ch += '<tr><th scope="row">' + esc(byId[x.caseId].client) + '</th><td>' + (x.set === 'heldout' ? 'Held-out' : 'Practice') + '</td><td class="lbl">' + x.from + '</td><td class="lbl">' + x.to + '</td><td>' + (note ? esc(note) : '<span class="small">No note</span>') + '</td></tr>';
+    });
+    $('audit-changes').innerHTML = ch + '</tbody>';
+
+    $('limit-audit').textContent = 'My written rules and my first labels do not always agree. My guide says any symptom or medicine mention needs attention, yet I labelled several such cases fine. Relabelling all ' + C.agreement.total + ' cases against the guide, without seeing my first labels, ' + C.agreement.matched + ' of ' + C.agreement.total + ' matched. The headline uses my first labels; the scores against the new labels are shown beside them. A real project would settle this with the coaches first.';
+    $('audit').hidden = false;
+  }
 
   // Versions table
   $('fa-limit').textContent = String(FA_LIMIT);
@@ -263,7 +335,7 @@
         (a.quote ? '<br><span class="small">Quote: </span><span class="quote">“' + esc(a.quote) + '”</span>' : '') + '</li>';
     }).join('');
     return '<div class="detail-grid"><div>' +
-      '<ul class="facts"><li>My label: <strong class="lbl">' + c.label + '</strong></li><li>Week <strong>' + c.programmeWeek + '</strong></li><li>Usually checks in <strong>' + esc(c.usualCheckIns) + '</strong></li><li>Last check-in <strong>' + ago(c.daysSinceLastCheckIn) + '</strong></li></ul>' +
+      '<ul class="facts"><li>My label: <strong class="lbl">' + c.label + '</strong>' + (c.auditLabel ? ' (re-labelled <strong class="lbl">' + c.auditLabel + '</strong>)' : '') + '</li><li>Week <strong>' + c.programmeWeek + '</strong></li><li>Usually checks in <strong>' + esc(c.usualCheckIns) + '</strong></li><li>Last check-in <strong>' + ago(c.daysSinceLastCheckIn) + '</strong></li></ul>' +
       '<ol class="thread" aria-label="Chat, oldest first">' + thread + '</ol>' +
       (mainA && mainA.quote ? '<p class="small" style="margin-top:8px">Highlighted: the words ' + P(D.final) + ' quoted' + (c.set === 'heldout' ? ' in run 1' : '') + '.</p>' : '') +
       '</div><div><h3 style="margin-top:0">Answers</h3><ul class="answer-list">' + answers + '</ul></div></div>';
@@ -285,7 +357,7 @@
     var cols = 5 + prompts.length;
     var body = list.map(function (c) {
       var isOpen = !!open[c.id];
-      var row = '<tr class="row' + (isOpen ? ' open' : '') + '" data-id="' + c.id + '"><td><button type="button" class="open-case" aria-expanded="' + isOpen + '" aria-controls="d-' + c.id + '">' + (isOpen ? '▾ ' : '▸ ') + esc(c.client) + '</button></td><td>' + (c.set === 'heldout' ? 'Held-out' : 'Practice') + '</td><td>' + esc(c.situation) + '</td><td class="preview">' + esc(lastClient(c)) + '</td><td class="lbl">' + c.label + '</td>' +
+      var row = '<tr class="row' + (isOpen ? ' open' : '') + '" data-id="' + c.id + '"><td><button type="button" class="open-case" aria-expanded="' + isOpen + '" aria-controls="d-' + c.id + '">' + (isOpen ? '▾ ' : '▸ ') + esc(c.client) + '</button></td><td>' + (c.set === 'heldout' ? 'Held-out' : 'Practice') + '</td><td>' + esc(c.situation) + '</td><td class="preview">' + esc(lastClient(c)) + '</td><td class="lbl">' + c.label + (c.auditLabel ? '<br><span class="small">re-labelled ' + c.auditLabel + '</span>' : '') + '</td>' +
         prompts.map(function (p) { return cell(c, p); }).join('') + '</tr>';
       if (isOpen) row += '<tr id="d-' + c.id + '"><td class="detail" colspan="' + cols + '">' + detail(c) + '</td></tr>';
       return row;

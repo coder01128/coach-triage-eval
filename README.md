@@ -65,7 +65,16 @@ What it shows:
 
 - Giving the model the coach's rules (Prompt B) fixed every missed long silence on the practice set. The later versions traded misses against false alarms.
 - On the practice set, Prompt E looked much better than Prompt A. On cases it had never seen, the two were about the same. The gains were mostly fitted to the practice cases. Without a held-out set, Prompt E would have looked like a clear win.
-- Most false alarms left are clients who mention a possibly serious symptom. My labelling guide says any symptom needs attention, yet I labelled several of these cases fine. The labels were not changed to suit any prompt.
+- Most false alarms left are clients who mention a possibly serious symptom. My labelling guide says any symptom needs attention, yet I labelled several of these cases fine.
+
+### Re-labelling against my own guide
+
+After the final score, I labelled all 60 cases again with my written guide beside each one and my first labels hidden. 47 of 60 matched. I kept the 13 new labels and scored every saved run again against them, without running any prompt again. The tables above still use my first labels; both sets of scores are on the results page and in the [eval log](docs/EVAL-LOG.md#label-corrections).
+
+- The final prompt does not change: under the new labels no version has 2 or fewer false alarms on practice, so Prompt A stays.
+- Only 2 of the 20 held-out cases need attention under the new labels, against 7, so the held-out miss count says little.
+- My two labellings disagree on 13 of 60 cases. No gap between prompt versions on practice is larger than 9 correct answers. The labels, not the prompts, are the largest source of doubt here.
+- The new labels did not lean towards the AI's answers: 4 changes agree with every saved answer, 5 went against every saved answer, and 4 cases had split answers.
 
 Model: `claude-haiku-5-5`, with the same settings for every run. All 11 runs cost $0.07 in total.
 
@@ -78,7 +87,7 @@ Model: `claude-haiku-5-5`, with the same settings for every run. All 11 runs cos
 - It does not give health advice. It only decides who a person should look at.
 - The sets are small, so results are shown as counts, not percentages.
 - My written rules and my labels do not always agree, as described above.
-- My own labels are not perfectly consistent. A day after labelling, I relabelled 15 practice cases without seeing my first answers, and 12 of 15 matched. The scores use my first labels, unchanged.
+- My own labels are not perfectly consistent. A day after labelling, I relabelled 15 practice cases without seeing my first answers, and 12 of 15 matched. Relabelling all 60 against my guide, 47 of 60 matched. The headline scores use my first labels; the scores against the new labels are shown beside them.
 
 In a real project, the same method would use anonymised real conversations, labelled by the coaches.
 

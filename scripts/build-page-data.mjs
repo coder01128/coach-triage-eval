@@ -23,7 +23,7 @@ const SITUATION_NAMES = {
   'symptom-or-medicine': 'Symptom or medicine',
 };
 
-export function buildPageData({ cases, split, labels, runs, versions, corrections = null }) {
+export function buildPageData({ cases, split, labels, runs, versions, corrections = null, audit = null }) {
   const setOf = (id) => (split.practice.includes(id) ? 'practice' : 'heldout');
   const caseById = new Map(cases.map((c) => [c.id, c]));
 
@@ -55,6 +55,7 @@ export function buildPageData({ cases, split, labels, runs, versions, correction
       daysSinceLastCheckIn: c.daysSinceLastCheckIn,
       messages: c.messages,
       label: labels[set][c.id].label,
+      auditLabel: corrections?.[c.id]?.to ?? null,
       answers,
     };
   });
@@ -76,6 +77,19 @@ export function buildPageData({ cases, split, labels, runs, versions, correction
         practiceAttention: Object.values(fixed.practice).filter((l) => l.label === 'ATTENTION').length,
         heldoutAttention: Object.values(fixed.heldout).filter((l) => l.label === 'ATTENTION').length,
       },
+      // How many audit labels matched the first labels, out of how many.
+      agreement: audit
+        ? { matched: Object.keys(audit).filter((id) => audit[id].label === (labels.practice[id] ?? labels.heldout[id])?.label).length, total: Object.keys(audit).length }
+        : null,
+      // Did the changes lean towards the AI? Per changed case: every saved answer now agrees,
+      // every saved answer agreed with the old label, or the answers were split.
+      lean: Object.entries(corrections).reduce((acc, [id, c]) => {
+        const given = scoredRuns.filter((r) => r.set === setOf(id)).map((r) => r.answers.find((a) => a.caseId === id).label);
+        if (given.every((l) => l === c.to)) acc.towards += 1;
+        else if (given.every((l) => l === c.from)) acc.away += 1;
+        else acc.split += 1;
+        return acc;
+      }, { towards: 0, away: 0, split: 0 }),
     };
   }
 
@@ -108,6 +122,7 @@ function main() {
     runs: files.map((f) => read(`results/${f}`)),
     versions: read('data/versions.json'),
     corrections: existsSync(new URL('data/label-corrections.json', root)) ? read('data/label-corrections.json') : null,
+    audit: existsSync(new URL('data/labels.audit.json', root)) ? read('data/labels.audit.json') : null,
   });
   // Escape "<" so no text in the data can close the script tag.
   const json = JSON.stringify(data).replace(/</g, '\\u003c');

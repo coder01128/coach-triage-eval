@@ -124,6 +124,7 @@
     <ol class="thread" id="thread"></ol>
 
     <p><strong>Does this client need the coach's attention today?</strong></p>
+    <p class="notice" id="no-answer" hidden>No answer yet. A note or a "Not sure" tick is saved, but it does not count as an answer: choose Needs attention or Fine.</p>
     <div class="answers">
       <button type="button" class="primary" id="answer-attention">Needs attention <kbd>A</kbd></button>
       <button type="button" class="primary" id="answer-fine">Fine <kbd>F</kbd></button>
@@ -294,7 +295,7 @@
       $('end-title').textContent = all ? 'All ' + total + ' cases labelled' : 'End of the list';
       $('end-text').textContent = all
         ? 'Download your labels and keep the file as it is.'
-        : (total - done) + ' of ' + total + ' cases still have no answer.';
+        : (total - done) + ' of ' + total + ' cases still have no answer. A note or a "Not sure" tick does not count: each case needs Needs attention or Fine.';
       return;
     }
 
@@ -329,6 +330,7 @@
     setChosen($('answer-fine'), 'Fine', 'F', a.label === 'FINE');
     $('unsure').checked = !!a.unsure;
     $('note').value = a.note || '';
+    $('no-answer').hidden = !!a.label || !(a.unsure || a.note);
     $('back').disabled = state.index === 0;
   }
 
@@ -365,6 +367,7 @@
     var a = answerFor(state.order[state.index]);
     a.unsure = $('unsure').checked;
     a.note = $('note').value;
+    $('no-answer').hidden = !!a.label || !(a.unsure || a.note);
     save();
   }
 
